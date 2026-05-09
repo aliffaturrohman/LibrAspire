@@ -19,9 +19,8 @@ export default function CategoriesSection({ selectedCategory, setSelectedCategor
             <li
               key={cat.name}
               onClick={() => setSelectedCategory(selectedCategory === cat.filterKey ? '' : cat.filterKey)}
-              className={`category-item bg-[#f1f5f9] p-6 rounded-xl text-center font-medium cursor-pointer transition-all hover:shadow-lg ${
-                selectedCategory === cat.filterKey ? 'ring-2 ring-accent bg-white' : ''
-              }`}
+              className={`category-item bg-[#f1f5f9] p-6 rounded-xl text-center font-medium cursor-pointer transition-all hover:shadow-lg ${selectedCategory === cat.filterKey ? 'ring-2 ring-accent bg-white' : ''
+                }`}
             >
               {cat.name} ({cat.count.toLocaleString()} books)
             </li>
