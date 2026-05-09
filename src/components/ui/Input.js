@@ -16,26 +16,39 @@ export const Input = ({
   isRequired,
   name,
   type = 'text',
+  value,
+  onChange,
   className = '',
   wrapperClassName = '',
   ...props
 }) => {
+  const handleValueChange = (val) => {
+    if (onChange) {
+      // Create a simulated event object for compatibility with standard handlers
+      onChange({
+        target: {
+          name,
+          value: val
+        }
+      });
+    }
+  };
+
   return (
     <TextField 
       name={name} 
       type={type} 
       isInvalid={isInvalid} 
       isRequired={isRequired}
+      value={value}
+      onChange={handleValueChange}
       className={`w-full ${wrapperClassName}`}
       {...props}
     >
       {label && <Label className="text-sm font-bold text-primary mb-2 block">{label}</Label>}
       <HeroInput 
-        name={name}
         placeholder={placeholder} 
         className={`heroui-input-wrapper w-full ${className}`}
-        onChange={props.onChange}
-        value={props.value}
       />
       {description && <Description className="text-xs text-secondary mt-1">{description}</Description>}
       {errorMessage && <FieldError className="text-xs text-danger mt-1 font-medium">{errorMessage}</FieldError>}

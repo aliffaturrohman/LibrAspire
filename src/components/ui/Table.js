@@ -14,6 +14,7 @@ const Table = ({
   ariaLabel = 'Data table',
   emptyContent = 'No data found.',
   className = '',
+  loading = false,
   ...props 
 }) => {
   return (
@@ -34,10 +35,22 @@ const Table = ({
             ))}
           </HeroTable.Header>
           <HeroTable.Body 
-            items={data}
+            items={loading ? [] : data}
             renderEmptyState={() => (
               <div className="flex flex-col items-center justify-center py-12 text-secondary">
-                <p className="text-sm font-medium">{emptyContent}</p>
+                {loading ? (
+                  <div className="w-full space-y-4 px-6">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="flex gap-4">
+                        <div className="h-4 w-full bg-slate-100 animate-pulse rounded" />
+                        <div className="h-4 w-full bg-slate-100 animate-pulse rounded" />
+                        <div className="h-4 w-full bg-slate-100 animate-pulse rounded" />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm font-medium">{emptyContent}</p>
+                )}
               </div>
             )}
           >

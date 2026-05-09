@@ -34,6 +34,12 @@ export default function DashboardPage() {
   const currentLoans = loanResponse?.data || [];
   const recommended = recResponse?.data || [];
 
+  const activities = [
+    { id: 1, title: 'Book Borrowed: The Quantum Frontier', time: '2 hours ago', icon: Bookmark },
+    { id: 2, title: 'Account Verified: Member Access', time: '1 day ago', icon: CheckCircle2 },
+    { id: 3, title: 'Joined LibrAspire community', time: '2 days ago', icon: Sparkles },
+  ];
+
   const stats = [
     { name: 'Active Loans', value: currentLoans.filter(l => l.status === 'borrowed').length, icon: BookOpen, color: 'text-blue-600', bg: 'bg-blue-50', trend: 'Current' },
     { name: 'Pending', value: currentLoans.filter(l => l.status === 'pending').length, icon: Clock, color: 'text-amber-600', bg: 'bg-amber-50', trend: 'Wait approval' },

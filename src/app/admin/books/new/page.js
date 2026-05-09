@@ -8,6 +8,7 @@ import {
   Select, 
 } from '@/components/ui';
 import { 
+  Plus,
   ArrowLeft, 
   Save, 
   Image as ImageIcon, 
@@ -28,9 +29,9 @@ import { useApi } from '@/hooks/useApi';
 import { toast } from 'sonner';
 
 export default function AddBookPage() {
-  const router = useRouter();
   const [imagePreview, setImagePreview] = useState(null);
   const [imageFile, setImageFile] = useState(null);
+  const [isNewCategory, setIsNewCategory] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     author: '',
@@ -38,6 +39,7 @@ export default function AddBookPage() {
     publisher: '',
     publication_year: new Date().getFullYear(),
     category_id: '',
+    category_name: '',
     description: '',
     stock: 1,
     shelf_location: '',
@@ -69,12 +71,20 @@ export default function AddBookPage() {
   };
 
   const handleSubmit = async () => {
-    if (!formData.title || !formData.author || !formData.category_id) {
-      return toast.error('Please fill all required fields');
+    const isCategoryValid = isNewCategory ? !!formData.category_name : !!formData.category_id;
+    if (!formData.title || !formData.author || !isCategoryValid) {
+      return toast.error('Please fill all required fields (Title, Author, and Category)');
+    }
+
+    const submissionData = { ...formData };
+    if (isNewCategory) {
+      delete submissionData.category_id;
+    } else {
+      delete submissionData.category_name;
     }
 
     const data = new FormData();
-    Object.keys(formData).forEach(key => data.append(key, formData[key]));
+    Object.keys(submissionData).forEach(key => data.append(key, submissionData[key]));
     if (imageFile) data.append('cover_image', imageFile);
 
     try {
@@ -139,14 +149,37 @@ export default function AddBookPage() {
               <Input label="Publisher" placeholder="e.g. Academic Press" name="publisher" value={formData.publisher} onChange={handleInputChange} className="h-11" />
               <div className="grid grid-cols-2 gap-4">
                 <Input label="Year" placeholder="2024" name="publication_year" type="number" value={formData.publication_year} onChange={handleInputChange} className="h-11" />
-                <Select 
-                  label="Category"
-                  name="category_id"
-                  value={formData.category_id}
-                  onChange={(val) => setFormData(prev => ({ ...prev, category_id: val }))}
-                  options={categories.map(c => ({ label: c.name, value: c.id }))} 
-                  className="h-11"
-                />
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="text-sm font-bold text-primary">Category</label>
+                    <button 
+                      type="button"
+                      onClick={() => setIsNewCategory(!isNewCategory)}
+                      className="text-[10px] font-bold text-accent hover:underline flex items-center gap-1 bg-accent/5 px-2 py-1 rounded-md transition-colors"
+                    >
+                      {isNewCategory ? <><X size={10} /> Select Existing</> : <><Plus size={10} /> Add New Category</>}
+                    </button>
+                  </div>
+                  
+                  {isNewCategory ? (
+                    <Input 
+                      placeholder="Enter new category name..." 
+                      name="category_name" 
+                      value={formData.category_name} 
+                      onChange={handleInputChange} 
+                      className="h-11" 
+                    />
+                  ) : (
+                    <Select 
+                      name="category_id"
+                      placeholder="Choose category"
+                      value={formData.category_id}
+                      onChange={(val) => setFormData(prev => ({ ...prev, category_id: val }))}
+                      options={categories.map(c => ({ label: c.name, value: c.id }))} 
+                      className="h-11"
+                    />
+                  )}
+                </div>
               </div>
             </div>
 

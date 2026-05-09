@@ -13,7 +13,19 @@ export const useApi = (apiFunc) => {
       setData(result);
       return result;
     } catch (err) {
-      const message = err.response?.data?.message || 'Something went wrong';
+      const data = err.response?.data;
+      // Handle Laravel validation errors (422)
+      let message = 'Something went wrong';
+      
+      if (data?.errors) {
+        // Get the first error message from the errors object
+        message = Object.values(data.errors).flat()[0];
+      } else if (data?.message) {
+        message = data.message;
+      } else if (err.message) {
+        message = err.message;
+      }
+      
       setError(message);
       throw err;
     } finally {

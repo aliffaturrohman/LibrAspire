@@ -24,6 +24,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import authService from '@/services/authService';
 import { useApi } from '@/hooks/useApi';
+import { toast } from 'sonner';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -32,6 +33,7 @@ export default function RegisterPage() {
     email: '',
     password: '',
     password_confirmation: '',
+    agreed: false,
   });
   const { loading, error, request: register } = useApi(authService.register);
 
@@ -44,9 +46,11 @@ export default function RegisterPage() {
     e.preventDefault();
     try {
       await register(formData);
+      toast.success('Registration successful! Welcome to LibrAspire.');
       router.push('/dashboard');
     } catch (err) {
-      console.error('Registration failed:', err);
+      // detailed error is already handled by useApi and stored in the 'error' state
+      toast.error('Registration failed. Please check your details.');
     }
   };
   return (
@@ -132,9 +136,17 @@ export default function RegisterPage() {
                       )}
 
                       <div className="flex items-start gap-3 py-1">
-                        <label className="mt-1 flex items-center justify-center w-5 h-5 rounded border-2 border-border cursor-pointer group">
-                          <input type="checkbox" className="hidden" required />
-                          <div className="w-2.5 h-2.5 bg-accent rounded-sm opacity-0 group-hover:opacity-20 transition-opacity" />
+                        <label className="mt-1 flex items-center justify-center w-5 h-5 rounded border-2 border-border cursor-pointer group overflow-hidden relative">
+                          <input 
+                            type="checkbox" 
+                            className="peer sr-only" 
+                            checked={formData.agreed}
+                            onChange={(e) => setFormData(prev => ({ ...prev, agreed: e.target.checked }))}
+                            required 
+                          />
+                          <div className="w-full h-full bg-accent opacity-0 peer-checked:opacity-100 transition-opacity flex items-center justify-center">
+                            <CheckCircle2 size={14} className="text-white" />
+                          </div>
                         </label>
                         <p className="text-xs font-medium text-secondary leading-relaxed">
                           I agree to the <Link href="/terms" className="text-primary font-bold hover:underline">Terms of Service</Link> and <Link href="/privacy" className="text-primary font-bold hover:underline">Privacy Policy</Link>.
