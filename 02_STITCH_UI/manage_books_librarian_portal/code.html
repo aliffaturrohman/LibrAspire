@@ -1,0 +1,374 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LibrAspire - Book Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error-container": "#ffdad6",
+                      "success": "#22C55E",
+                      "tertiary-container": "#6b6e70",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "warning": "#F59E0B",
+                      "error": "#EF4444",
+                      "tertiary": "#525657",
+                      "secondary-container": "#64a8fe",
+                      "background": "#FFFFFF",
+                      "outline": "#737686",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "text-primary": "#1E293B",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#00174b",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-primary-container": "#eeefff",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "text-secondary": "#475569",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#003c70",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "base-unit": "4px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+</head>
+<body class="bg-background text-text-primary antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant flat no shadows">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Toggle (hidden on md+) -->
+<button class="md:hidden text-text-secondary hover:text-primary p-sm rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</div>
+</div>
+<div class="flex-1 max-w-md mx-gutter hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface pl-10 pr-sm py-sm rounded-lg border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm" placeholder="Search catalog..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-text-secondary hover:text-primary p-sm rounded-full hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container p-xs rounded-full transition-colors pr-sm">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover bg-surface-container-high" data-alt="A professional headshot of a librarian against a clean, bright background, exuding competence and approachability. High-key lighting, modern corporate aesthetic. 50-100 words." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6TCmO8d3gBWw0nZi7z1Zrka25DBBGWOS86PEN6GEd1zAFIG1Lbl0v3nP2WLTXHr4spizKYNcEOAcZe39mVghZDp3FHmra2EHtXKwaMdzn4kh2tE32TybK5SuyAdB2ECiHYdLWjV_OdXuLl4MYtvzyegHd1z0TumGM8lOOE-bypDmXsFKTuKlytFbVC_Agx2N_nDpP859b2G5IrZImiX5GSZp5DYkeBdw7xTDGRy2qdy04_wGZN2Ke">
+<span class="text-label-md font-label-md hidden md:block text-text-secondary">Profile</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40 flat no shadows">
+<div class="flex items-center gap-md mb-lg p-sm">
+<img alt="Librarian profile picture" class="w-10 h-10 rounded-full object-cover bg-surface-container" data-alt="A small, circular avatar image showing a confident library administrator in a brightly lit modern library environment. Professional, clear focus. 50-100 words." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUZky5xDgnwZ1Ctl3VL-uuBpmojBYBH4y1r9PPPlPjsfy-Unb9o66i-9AdZSdT4gFX-CfHGWQGPSW3Bi8oi4fTNPpdH5I6Rt2TgVqjqfJ9LlHk7iONcWTQAJITIKovUCbl3Yc_pa5urCGeP93ojVj4nUutOenTAbhBRPYPd0vDElTA2W4mEyg1_P1eQ-1H4IsMSJORXQLJ3TdgDSHfSVDjHRdasr3b6y5BhcVu0NglxLQA-3VBvP9n">
+<div>
+<h2 class="text-label-md font-label-md font-bold text-text-primary">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary py-sm rounded-[10px] text-label-md font-label-md mb-lg hover:bg-primary-container/90 transition-colors shadow-sm flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add New Book
+            </button>
+<div class="flex-1 overflow-y-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant text-label-md font-label-md translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+                    Book Management
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Member Management
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">handshake</span>
+                    Borrowings
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">keyboard_return</span>
+                    Returns
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+<div class="pt-md border-t border-border mt-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Help Center
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop overflow-x-hidden bg-background">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-text-primary">Book Management</h1>
+<p class="text-body-sm font-body-sm text-text-secondary mt-xs">Manage catalog, inventory, and book details.</p>
+</div>
+<button class="bg-primary-container text-on-primary px-lg py-sm rounded-[10px] text-label-md font-label-md hover:bg-primary-container/90 transition-colors shadow-sm flex items-center justify-center gap-xs w-full md:w-auto">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add New Book
+                </button>
+</div>
+<!-- Search & Filters -->
+<div class="bg-surface p-md rounded-[12px] mb-gutter flex flex-col lg:flex-row gap-md items-end border border-border">
+<div class="w-full lg:flex-1 relative">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Search Books</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-background pl-10 pr-sm py-sm rounded-[8px] border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm transition-shadow" placeholder="Title, ISBN, or Keywords" type="text">
+</div>
+</div>
+<div class="w-full lg:w-48">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Category</label>
+<select class="w-full bg-background px-sm py-sm rounded-[8px] border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm appearance-none transition-shadow">
+<option>All Categories</option>
+<option>Fiction</option>
+<option>Non-Fiction</option>
+<option>Science</option>
+<option>Technology</option>
+</select>
+</div>
+<div class="w-full lg:w-48">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Status</label>
+<select class="w-full bg-background px-sm py-sm rounded-[8px] border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm appearance-none transition-shadow">
+<option>All Statuses</option>
+<option>Available</option>
+<option>Borrowed</option>
+<option>Overdue</option>
+<option>Lost</option>
+</select>
+</div>
+<button class="w-full lg:w-auto px-md py-sm border border-border bg-background hover:bg-surface-container rounded-[8px] text-label-md font-label-md text-text-primary transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    More Filters
+                </button>
+</div>
+<!-- Data Table Container -->
+<div class="bg-background rounded-[12px] border border-border overflow-hidden flat no shadows">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface border-b border-border text-label-md font-label-md text-text-secondary">
+<th class="p-md font-semibold">ISBN</th>
+<th class="p-md font-semibold">Title</th>
+<th class="p-md font-semibold">Author</th>
+<th class="p-md font-semibold">Category</th>
+<th class="p-md font-semibold">Stock</th>
+<th class="p-md font-semibold">Status</th>
+<th class="p-md font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm">
+<!-- Row 1 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors even:bg-surface">
+<td class="p-md font-code text-text-secondary">978-3-16-148410-0</td>
+<td class="p-md font-medium text-text-primary flex items-center gap-sm">
+<div class="w-8 h-12 bg-surface-container rounded border border-border flex-shrink-0"></div>
+                                    The Design of Everyday Things
+                                </td>
+<td class="p-md text-text-secondary">Don Norman</td>
+<td class="p-md text-text-secondary">Design</td>
+<td class="p-md text-text-secondary">3 / 5</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-success/10 text-success">
+                                        Available
+                                    </span>
+</td>
+<td class="p-md text-right whitespace-nowrap">
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors even:bg-surface">
+<td class="p-md font-code text-text-secondary">978-0-201-83595-3</td>
+<td class="p-md font-medium text-text-primary flex items-center gap-sm">
+<div class="w-8 h-12 bg-surface-container rounded border border-border flex-shrink-0"></div>
+                                    The Mythical Man-Month
+                                </td>
+<td class="p-md text-text-secondary">Frederick P. Brooks Jr.</td>
+<td class="p-md text-text-secondary">Technology</td>
+<td class="p-md text-text-secondary">0 / 2</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-warning/10 text-warning">
+                                        Borrowed
+                                    </span>
+</td>
+<td class="p-md text-right whitespace-nowrap">
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors even:bg-surface">
+<td class="p-md font-code text-text-secondary">978-1-59327-584-6</td>
+<td class="p-md font-medium text-text-primary flex items-center gap-sm">
+<div class="w-8 h-12 bg-surface-container rounded border border-border flex-shrink-0"></div>
+                                    Eloquent JavaScript
+                                </td>
+<td class="p-md text-text-secondary">Marijn Haverbeke</td>
+<td class="p-md text-text-secondary">Technology</td>
+<td class="p-md text-text-secondary">5 / 5</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-success/10 text-success">
+                                        Available
+                                    </span>
+</td>
+<td class="p-md text-right whitespace-nowrap">
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors even:bg-surface">
+<td class="p-md font-code text-text-secondary">978-0-13-235088-4</td>
+<td class="p-md font-medium text-text-primary flex items-center gap-sm">
+<div class="w-8 h-12 bg-surface-container rounded border border-border flex-shrink-0"></div>
+                                    Clean Code
+                                </td>
+<td class="p-md text-text-secondary">Robert C. Martin</td>
+<td class="p-md text-text-secondary">Technology</td>
+<td class="p-md text-text-secondary">-1 / 4</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-error/10 text-error">
+                                        Overdue
+                                    </span>
+</td>
+<td class="p-md text-right whitespace-nowrap">
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="p-xs text-text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-md border-t border-border bg-background">
+<span class="text-label-sm font-label-sm text-text-secondary">Showing 1 to 10 of 124 entries</span>
+<div class="flex items-center gap-xs">
+<button class="p-xs text-text-secondary hover:bg-surface-container rounded transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary-container text-on-primary text-label-sm font-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container text-text-secondary text-label-sm font-label-sm transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container text-text-secondary text-label-sm font-label-sm transition-colors">3</button>
+<span class="text-text-secondary px-xs">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container text-text-secondary text-label-sm font-label-sm transition-colors">13</button>
+<button class="p-xs text-text-secondary hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

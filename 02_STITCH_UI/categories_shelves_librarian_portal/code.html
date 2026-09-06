@@ -1,0 +1,394 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Categories &amp; Shelves - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-container": "#6b6e70",
+                        "primary": "#004ac6",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "tertiary": "#525657",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "outline": "#737686",
+                        "background": "#FFFFFF",
+                        "surface-container": "#e5eeff",
+                        "text-secondary": "#475569",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-container": "#2563eb",
+                        "on-secondary-fixed-variant": "#004883",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-container": "#eff1f3",
+                        "error": "#EF4444",
+                        "on-tertiary": "#ffffff",
+                        "success": "#22C55E",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#0053db",
+                        "primary-fixed": "#dbe1ff",
+                        "surface": "#F8FAFC",
+                        "on-secondary-container": "#003c70",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-background": "#0b1c30",
+                        "text-primary": "#1E293B",
+                        "secondary": "#0060ac",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "warning": "#F59E0B",
+                        "on-surface-variant": "#434655",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#eeefff",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00174b",
+                        "border": "#E5E7EB",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary-fixed": "#001c39",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "secondary-container": "#64a8fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "max-width-content": "1280px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "base-unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Poppins"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "code": ["JetBrains Mono"],
+                        "headline-lg": ["Poppins"],
+                        "headline-xl": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #FFFFFF; color: #1E293B; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .tab-active { border-bottom: 2px solid #004ac6; color: #004ac6; font-weight: 600; }
+        .tab-inactive { color: #475569; }
+    </style>
+</head>
+<body class="bg-background min-h-screen font-body-md text-text-primary flex">
+<!-- SideNavBar (Admin) -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40">
+<div class="mb-lg flex flex-col items-center">
+<img class="w-16 h-16 rounded-full object-cover mb-sm" data-alt="A professional headshot of a librarian with glasses, smiling warmly in a well-lit modern library setting with bookshelves blurred in the background. The lighting is soft and natural, conveying trust and competence. High resolution, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi0g9lInyXSQPDnLBboRdqYdJN-fX3MRnfBC-0gTJdvp9hY20KshuEUttva8jVEoYyn5rQPCFygYRe0owy2I6wu4K-Vah35ifPDQEzV25FR-hw76IsrYL5fGSB0MtMKjAWgCpF40Xgh34Vt_6RYzaka9fnZmD6tuYf_oMOCQ5OKvO9FJ4ABx_XiXPHMSH6Fuc4oSviM255cHZEhxCgnQQKm0SzJOKP65Zdpwx4oVjGCfl6Pfo6vcDp">
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">Librarian Portal</h2>
+<p class="text-body-sm text-text-secondary">System Administrator</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-sm px-md rounded-lg mb-lg hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span> Add New Book
+        </button>
+<ul class="flex-1 space-y-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-md font-label-md">Book Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Member Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant transition-all translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span class="text-label-md font-label-md">Categories &amp; Shelves</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="text-label-md font-label-md">Borrowings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">keyboard_return</span>
+<span class="text-label-md font-label-md">Returns</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-md border-t border-border">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-label-md font-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant flat no shadows">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-[28px] md:hidden">menu</span>
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-secondary">search</span>
+<input class="pl-xl pr-sm py-sm rounded-lg border border-border bg-surface-container-low text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none w-64" placeholder="Search..." type="text">
+</div>
+<button class="text-text-secondary hover:text-primary hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-sm rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-sm cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Small circular profile avatar of the librarian, identical to the sidebar portrait. High quality, well-lit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqJPSFmrK9bFnHxBc0mGuk6p2e0A6UxH_KUqiSAgdzCnqIEcK5ETXFSyo55p7uIz1W3L0RPvgSd9tMqN_iDGA15xOupVczcf_WUcY69DyNBGDk7IPNfoRIzkuiLS3Bt4q1P8OACyIFG2y6S4QFtiWlPhATcsLgPGTGieNfivq4laqb-2J18ZOxMeRryKJ7eXqQ19AbUWYvm2pXEEz1XtN-T8la04U76XkEy8R9NPVfhpUBOU_C665u">
+<span class="text-label-md font-label-md hidden md:block">Profile</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[260px] mt-16 p-margin-mobile md:p-margin-desktop bg-background min-h-[calc(100vh-64px)] overflow-y-auto">
+<!-- Page Header -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary mb-xs">Categories &amp; Shelves</h1>
+<p class="text-body-md text-text-secondary">Manage logical classifications and physical locations for the catalog.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface text-primary border border-primary py-sm px-md rounded-lg hover:bg-surface-container transition-colors text-label-md font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_location</span> Add Shelf
+                </button>
+<button class="bg-primary text-on-primary py-sm px-md rounded-lg hover:bg-primary-container transition-colors shadow-sm text-label-md font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Add Category
+                </button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-border mb-lg">
+<button class="px-lg py-sm text-label-md font-label-md tab-active" onclick="switchTab('categories')">Categories</button>
+<button class="px-lg py-sm text-label-md font-label-md tab-inactive hover:text-primary transition-colors" onclick="switchTab('shelves')">Shelves</button>
+</div>
+<!-- Categories Section -->
+<section class="block" id="categories-section">
+<div class="bg-surface-container-lowest rounded-xl soft-shadow overflow-hidden border border-border">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-label-md font-label-md text-text-secondary border-b border-border">
+<th class="py-md px-lg font-semibold">Category Name</th>
+<th class="py-md px-lg font-semibold hidden md:table-cell">Description</th>
+<th class="py-md px-lg font-semibold text-center">Associated Books</th>
+<th class="py-md px-lg font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm divide-y divide-border">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg font-medium text-text-primary">Fiction</td>
+<td class="py-md px-lg text-text-secondary hidden md:table-cell">General fiction, novels, and literature.</td>
+<td class="py-md px-lg text-center"><span class="bg-surface-container text-primary px-sm py-[2px] rounded-full text-xs font-semibold">1,245</span></td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary p-xs"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-error p-xs ml-sm"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<tr class="bg-surface-bright hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg font-medium text-text-primary">Technology &amp; Computer Science</td>
+<td class="py-md px-lg text-text-secondary hidden md:table-cell">Programming, hardware, software engineering, and IT.</td>
+<td class="py-md px-lg text-center"><span class="bg-surface-container text-primary px-sm py-[2px] rounded-full text-xs font-semibold">892</span></td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary p-xs"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-error p-xs ml-sm"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg font-medium text-text-primary">History</td>
+<td class="py-md px-lg text-text-secondary hidden md:table-cell">World history, historical biographies, and antiquities.</td>
+<td class="py-md px-lg text-center"><span class="bg-surface-container text-primary px-sm py-[2px] rounded-full text-xs font-semibold">530</span></td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary p-xs"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-error p-xs ml-sm"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-sm flex justify-between items-center border-t border-border bg-surface text-body-sm text-text-secondary">
+<span>Showing 1 to 3 of 12 categories</span>
+<div class="flex gap-xs">
+<button class="p-xs hover:bg-border rounded text-text-secondary disabled:opacity-50" disabled=""><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-xs hover:bg-border rounded text-primary"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Shelves Section (Hidden initially) -->
+<section class="hidden" id="shelves-section">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-lg">
+<!-- Visual Map Overview Placeholder -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl soft-shadow p-md border border-border flex flex-col justify-center items-center h-64 bg-surface-bright relative overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.2)_50%,transparent_75%,transparent_100%)] bg-[length:20px_20px]"></div>
+<span class="material-symbols-outlined text-outline text-[48px] mb-sm opacity-50">map</span>
+<p class="text-body-md text-text-secondary font-medium">Interactive Floor Plan Map</p>
+<p class="text-body-sm text-text-secondary opacity-70">Coming in next update</p>
+</div>
+<!-- Quick Stats -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow p-md border border-border flex flex-col gap-md justify-center">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shelves</span>
+</div>
+<div>
+<p class="text-label-sm text-text-secondary">Total Shelves</p>
+<p class="text-headline-sm font-headline-sm text-text-primary">48</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<p class="text-label-sm text-text-secondary">Near Capacity</p>
+<p class="text-headline-sm font-headline-sm text-warning">5</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl soft-shadow overflow-hidden border border-border">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-label-md font-label-md text-text-secondary border-b border-border">
+<th class="py-md px-lg font-semibold">Shelf Code</th>
+<th class="py-md px-lg font-semibold hidden md:table-cell">Location/Section</th>
+<th class="py-md px-lg font-semibold text-center">Capacity</th>
+<th class="py-md px-lg font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm divide-y divide-border">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg font-medium text-text-primary"><span class="bg-surface-container-low px-sm py-[2px] rounded border border-border font-code">A1-North</span></td>
+<td class="py-md px-lg text-text-secondary hidden md:table-cell">North Wing, Main Floor - Fiction A-M</td>
+<td class="py-md px-lg">
+<div class="flex items-center justify-center gap-sm">
+<div class="w-24 h-2 bg-surface rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 85%;"></div>
+</div>
+<span class="text-xs text-text-secondary w-8 text-right">85%</span>
+</div>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary p-xs"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-error p-xs ml-sm"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+<tr class="bg-surface-bright hover:bg-surface-container-low transition-colors group">
+<td class="py-md px-lg font-medium text-text-primary"><span class="bg-surface-container-low px-sm py-[2px] rounded border border-border font-code">B2-Tech</span></td>
+<td class="py-md px-lg text-text-secondary hidden md:table-cell">East Wing, Second Floor - Technology</td>
+<td class="py-md px-lg">
+<div class="flex items-center justify-center gap-sm">
+<div class="w-24 h-2 bg-surface rounded-full overflow-hidden">
+<div class="bg-warning h-full" style="width: 95%;"></div>
+</div>
+<span class="text-xs text-text-secondary w-8 text-right">95%</span>
+</div>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-text-secondary hover:text-primary p-xs"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="text-text-secondary hover:text-error p-xs ml-sm"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script>
+        function switchTab(tabId) {
+            const categoriesSec = document.getElementById('categories-section');
+            const shelvesSec = document.getElementById('shelves-section');
+            const buttons = document.querySelectorAll('.flex.border-b button');
+
+            if (tabId === 'categories') {
+                categoriesSec.classList.remove('hidden');
+                categoriesSec.classList.add('block');
+                shelvesSec.classList.remove('block');
+                shelvesSec.classList.add('hidden');
+                
+                buttons[0].className = 'px-lg py-sm text-label-md font-label-md tab-active';
+                buttons[1].className = 'px-lg py-sm text-label-md font-label-md tab-inactive hover:text-primary transition-colors';
+            } else {
+                categoriesSec.classList.remove('block');
+                categoriesSec.classList.add('hidden');
+                shelvesSec.classList.remove('hidden');
+                shelvesSec.classList.add('block');
+                
+                buttons[0].className = 'px-lg py-sm text-label-md font-label-md tab-inactive hover:text-primary transition-colors';
+                buttons[1].className = 'px-lg py-sm text-label-md font-label-md tab-active';
+            }
+        }
+    </script>
+</body></html>

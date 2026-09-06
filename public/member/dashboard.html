@@ -1,0 +1,505 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Member Dashboard - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error-container": "#ffdad6",
+                      "success": "#22C55E",
+                      "tertiary-container": "#6b6e70",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "warning": "#F59E0B",
+                      "error": "#EF4444",
+                      "tertiary": "#525657",
+                      "secondary-container": "#64a8fe",
+                      "background": "#FFFFFF",
+                      "outline": "#737686",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "text-primary": "#1E293B",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#00174b",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-primary-container": "#eeefff",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "text-secondary": "#475569",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#003c70",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "base-unit": "4px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+<script src="/js/auth.js"></script>
+<script>
+  const auth = guardRoute('MEMBER');
+</script>
+</head>
+<body class="bg-background text-text-primary antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center gap-md">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative no-print">
+  <button id="notificationBell" onclick="toggleNotifications()" class="text-text-secondary hover:text-primary flex items-center justify-center p-xs rounded-full hover:bg-surface-container relative">
+    <span class="material-symbols-outlined">notifications</span>
+    <span id="notificationBadge" class="hidden absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-error text-on-error rounded-full text-[8px] font-bold flex items-center justify-center">0</span>
+  </button>
+  <!-- Dropdown -->
+  <div id="notificationDropdown" class="hidden absolute right-0 mt-xs w-80 bg-background border border-border rounded-xl soft-shadow overflow-hidden z-[110] flex flex-col max-h-96">
+    <div class="bg-surface p-sm border-b border-border flex justify-between items-center">
+      <span class="text-label-md font-bold text-text-primary">Notifications</span>
+      <button onclick="markAllNotificationsRead()" class="text-[11px] text-primary hover:underline font-semibold">Mark all read</button>
+    </div>
+    <div id="notificationItems" class="overflow-y-auto divide-y divide-border text-body-sm flex-1">
+      <!-- Dynamic items -->
+    </div>
+  </div>
+</div>
+<a href="/member/profile.html" class="text-text-secondary hover:text-primary flex items-center gap-xs font-bold text-label-md mr-md">
+  <span class="material-symbols-outlined">account_circle</span> My Profile
+</a>
+<button onclick="logout()" class="text-text-secondary hover:text-error flex items-center gap-xs font-bold text-label-md">
+  <span class="material-symbols-outlined">logout</span> Log Out
+</button>
+</div>
+</header>
+
+<div class="flex flex-1 pt-16">
+  <!-- SideNavBar -->
+  <nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border bg-surface z-40">
+    <div class="mb-lg px-sm">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[40px] text-primary">account_circle</span>
+        <div>
+          <h2 class="text-label-md font-label-md font-bold text-text-primary">Member Portal</h2>
+          <p class="text-label-sm font-label-sm text-text-secondary" data-user-name>Loading...</p>
+        </div>
+      </div>
+    </div>
+    <ul class="flex-1 space-y-sm">
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-surface-container-high text-label-md font-label-md translate-x-1" href="/member/dashboard.html">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/member/catalog.html">
+          <span class="material-symbols-outlined">library_books</span>
+          <span>Catalog</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/member/history.html">
+          <span class="material-symbols-outlined">history</span>
+          <span>Borrow History</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/member/profile.html">
+          <span class="material-symbols-outlined">person</span>
+          <span>Profile</span>
+        </a>
+      </li>
+    </ul>
+    <ul class="pt-md border-t border-border mt-auto space-y-xs">
+      <li>
+        <button onclick="logout()" class="w-full flex items-center gap-md px-md py-sm rounded-lg text-error hover:bg-error-container transition-all text-label-md font-label-md text-left">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop bg-background overflow-y-auto">
+    <div class="max-w-max-width-content mx-auto space-y-xl">
+      <!-- Welcome Section -->
+      <section>
+        <h1 class="text-headline-lg font-headline-lg text-text-primary mb-xs">Welcome back, <span id="welcomeName">Alex</span>!</h1>
+        <p class="text-body-lg text-text-secondary">Ready to explore your next books?</p>
+      </section>
+
+      <!-- Stats Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+        <div class="bg-surface rounded-xl p-md border border-border flex items-center gap-md hover:-translate-y-0.5 transition-transform soft-shadow">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+          </div>
+          <div>
+            <p class="text-label-sm text-text-secondary uppercase tracking-wider font-semibold">Currently Borrowed</p>
+            <p id="activeBorrowCount" class="text-headline-lg font-bold text-text-primary">0</p>
+          </div>
+        </div>
+        <div class="bg-surface rounded-xl p-md border border-border flex items-center gap-md hover:-translate-y-0.5 transition-transform soft-shadow">
+          <div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center text-success">
+            <span class="material-symbols-outlined text-[28px]">library_add_check</span>
+          </div>
+          <div>
+            <p class="text-label-sm text-text-secondary uppercase tracking-wider font-semibold">Total Borrowed</p>
+            <p id="totalBorrowCount" class="text-headline-lg font-bold text-text-primary">0</p>
+          </div>
+        </div>
+        <div class="bg-surface rounded-xl p-md border border-border flex items-center gap-md hover:-translate-y-0.5 transition-transform soft-shadow">
+          <div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center text-error">
+            <span class="material-symbols-outlined text-[28px]">warning</span>
+          </div>
+          <div>
+            <p class="text-label-sm text-text-secondary uppercase tracking-wider font-semibold">Unpaid Fines</p>
+            <p id="unpaidFinesTotal" class="text-headline-lg font-bold text-error">Rp 0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Current Loans & Recent Activity Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <!-- Current Loans -->
+        <div class="lg:col-span-2 bg-surface rounded-xl p-lg border border-border soft-shadow">
+          <div class="flex justify-between items-center mb-md">
+            <h2 class="text-headline-md font-bold text-text-primary">Current Loans</h2>
+            <a class="text-label-md text-primary hover:underline font-semibold" href="/member/history.html">View all</a>
+          </div>
+          <div id="currentLoansContainer" class="space-y-4">
+            <!-- Dynamic Active Loans -->
+            <div class="p-md text-center text-text-secondary italic">Loading current borrowings...</div>
+          </div>
+        </div>
+
+        <!-- Recent Logs -->
+        <div class="bg-surface rounded-xl p-lg border border-border soft-shadow flex flex-col">
+          <h2 class="text-headline-md font-bold text-text-primary mb-md">Recent History</h2>
+          <div id="recentHistoryContainer" class="flex-1 space-y-4">
+            <!-- Dynamic history -->
+            <div class="p-md text-center text-text-secondary italic">Loading loan history...</div>
+          </div>
+          <button onclick="redirect('/member/history.html')" class="w-full mt-4 py-2 border border-border rounded-lg text-label-md font-label-md text-text-secondary hover:bg-surface-container transition-colors font-semibold">View Full History</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  async function loadDashboardData() {
+    try {
+      // 1. Load Profile to fetch member.id and fullName
+      const profileRes = await fetch('/api/v1/auth/profile', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const profileData = await profileRes.json();
+      if (!profileData.success) return;
+      const u = profileData.data;
+
+      document.getElementById('welcomeName').textContent = u.member.fullName;
+
+      // 2. Load Member stats
+      const statsRes = await fetch(`/api/v1/members/${u.member.id}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const statsData = await statsRes.json();
+      if (statsData.success) {
+        document.getElementById('activeBorrowCount').textContent = statsData.data.activeBorrowCount;
+        document.getElementById('totalBorrowCount').textContent = statsData.data.totalBorrowCount;
+        document.getElementById('unpaidFinesTotal').textContent = 'Rp ' + statsData.data.unpaidFinesTotal.toLocaleString('id-ID');
+      }
+
+      // 3. Load Loan history & Active borrowings
+      const loansRes = await fetch(`/api/v1/borrowings?memberId=${u.member.id}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const loansData = await loansRes.json();
+      if (loansData.success) {
+        const list = loansData.data;
+        
+        // Active Borrowings (status = BORROWED)
+        const activeLoans = list.filter(t => t.status === 'BORROWED' || t.status === 'OVERDUE');
+        renderActiveLoans(activeLoans);
+
+        // Recent History (max 3)
+        renderRecentHistory(list.slice(0, 3));
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function renderActiveLoans(list) {
+    const container = document.getElementById('currentLoansContainer');
+    container.innerHTML = '';
+    if (list.length === 0) {
+      container.innerHTML = '<div class="p-md text-center text-text-secondary italic">No active borrowings</div>';
+      return;
+    }
+
+    list.forEach(async loan => {
+      // Retrieve details for each active transaction
+      try {
+        const res = await fetch(`/api/v1/borrowings/${loan.id}`, {
+          headers: { 'Authorization': `Bearer ${auth.token}` }
+        });
+        const details = await res.json();
+        if (details.success && details.data.items) {
+          details.data.items.forEach(item => {
+            // Calculate remaining days
+            const due = new Date(loan.dueDate);
+            const today = new Date();
+            const timeDiff = due - today;
+            const daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            const daysText = daysLeft < 0 
+              ? `${Math.abs(daysLeft)} days overdue` 
+              : daysLeft === 0 
+                ? 'Due today' 
+                : `${daysLeft} days remaining`;
+            const colorClass = daysLeft < 0 ? 'text-error font-semibold' : daysLeft <= 1 ? 'text-warning font-semibold' : 'text-text-secondary';
+            const progressPercent = Math.max(0, Math.min(100, (daysLeft / 7) * 100));
+            const progressColor = daysLeft < 0 ? 'bg-error' : daysLeft <= 1 ? 'bg-warning' : 'bg-primary';
+
+            const coverHtml = item.coverImage 
+              ? `<img src="${item.coverImage}" class="w-full h-full object-cover" alt="${item.bookTitle} Cover">`
+              : `<span class="material-symbols-outlined text-[36px] text-primary/60">book</span>`;
+
+            container.innerHTML += `
+              <div class="flex gap-4 p-4 rounded-lg bg-background border border-border hover:border-primary/30 transition-colors shadow-sm">
+                <div class="w-16 h-24 flex-shrink-0 bg-surface-container flex items-center justify-center rounded overflow-hidden">
+                  ${coverHtml}
+                </div>
+                <div class="flex-1 flex flex-col justify-center">
+                  <h3 class="text-headline-sm font-bold text-text-primary leading-tight line-clamp-1">${item.bookTitle}</h3>
+                  <p class="text-body-sm text-text-secondary mb-3">Quantity: ${item.quantity}</p>
+                  <div class="w-full bg-surface-container rounded-full h-1.5 mb-1">
+                    <div class="${progressColor} h-1.5 rounded-full" style="width: ${progressPercent}%"></div>
+                  </div>
+                  <div class="flex justify-between items-center text-label-sm">
+                    <span class="text-outline">Due: ${loan.dueDate}</span>
+                    <span class="${colorClass}">${daysText}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  }
+
+  function renderRecentHistory(list) {
+    const container = document.getElementById('recentHistoryContainer');
+    container.innerHTML = '';
+    if (list.length === 0) {
+      container.innerHTML = '<div class="p-md text-center text-text-secondary italic">No history records</div>';
+      return;
+    }
+
+    list.forEach(item => {
+      const isReturned = item.status === 'RETURNED';
+      const icon = isReturned ? 'keyboard_return' : 'menu_book';
+      const statusText = isReturned ? 'Returned' : 'Borrowed';
+      const iconColor = isReturned ? 'text-success bg-success/10' : 'text-primary bg-primary/10';
+
+      container.innerHTML += `
+        <div class="flex items-start gap-md">
+          <div class="w-8 h-8 rounded-full ${iconColor} flex items-center justify-center flex-shrink-0 mt-1">
+            <span class="material-symbols-outlined text-sm">${icon}</span>
+          </div>
+          <div>
+            <p class="text-body-sm text-text-primary"><span class="font-bold">${statusText}:</span> ${item.transactionCode}</p>
+            <p class="text-label-sm text-text-secondary">${item.borrowDate}</p>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // Toggle notifications dropdown
+  function toggleNotifications() {
+    const dropdown = document.getElementById('notificationDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+
+  // Load notifications from API
+  async function loadNotifications() {
+    try {
+      const res = await fetch('/api/v1/notifications', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        renderNotifications(data.data);
+      }
+    } catch (e) {
+      console.error('Failed to load notifications:', e);
+    }
+  }
+
+  function renderNotifications(items) {
+    const list = document.getElementById('notificationItems');
+    const badge = document.getElementById('notificationBadge');
+    list.innerHTML = '';
+
+    const unreadCount = items.filter(i => !i.isRead).length;
+    if (unreadCount > 0) {
+      badge.textContent = unreadCount;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+
+    if (items.length === 0) {
+      list.innerHTML = '<div class="p-md text-center text-text-secondary italic">No notifications</div>';
+      return;
+    }
+
+    items.forEach(item => {
+      const readClass = item.isRead ? 'opacity-60' : 'bg-surface-container-low font-medium';
+      let iconColor = 'text-primary';
+      if (item.type === 'SUCCESS') iconColor = 'text-success';
+      if (item.type === 'WARNING') iconColor = 'text-warning';
+      if (item.type === 'ERROR') iconColor = 'text-error';
+
+      list.innerHTML += `
+        <div onclick="readNotification(${item.id})" class="p-sm flex gap-sm cursor-pointer hover:bg-surface transition-colors ${readClass}">
+          <span class="material-symbols-outlined ${iconColor} flex-shrink-0">info</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[12px] font-semibold text-text-primary truncate">${item.title}</div>
+            <div class="text-[11px] text-text-secondary leading-snug mt-base-unit">${item.message}</div>
+            <div class="text-[9px] text-outline mt-xs">${new Date(item.createdAt).toLocaleString()}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  async function readNotification(id) {
+    try {
+      await fetch(`/api/v1/notifications/${id}/read`, {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      loadNotifications();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  async function markAllNotificationsRead() {
+    try {
+      await fetch('/api/v1/notifications/read-all', {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      loadNotifications();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  // Close notifications dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('notificationDropdown');
+    const bell = document.getElementById('notificationBell');
+    if (dropdown && bell && !dropdown.contains(e.target) && !bell.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+
+  // Init
+  loadDashboardData();
+  loadNotifications();
+  // Poll every 30 seconds
+  setInterval(loadNotifications, 30000);
+</script>
+</body></html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Add New Book - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#F8FAFC",
+                        "surface-container-low": "#eff4ff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "outline": "#737686",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary": "#004ac6",
+                        "tertiary-fixed": "#e0e3e5",
+                        "text-secondary": "#475569",
+                        "error": "#EF4444",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0b1c30",
+                        "surface-tint": "#0053db",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-tertiary-container": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "warning": "#F59E0B",
+                        "background": "#FFFFFF",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary-container": "#003c70",
+                        "on-secondary-fixed-variant": "#004883",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "success": "#22C55E",
+                        "surface-bright": "#f8f9ff",
+                        "primary-container": "#2563eb",
+                        "on-surface-variant": "#434655",
+                        "secondary-container": "#64a8fe",
+                        "on-primary-fixed": "#00174b",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary": "#525657",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001c39",
+                        "on-secondary": "#ffffff",
+                        "border": "#E5E7EB",
+                        "tertiary-container": "#6b6e70",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#0060ac",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "text-primary": "#1E293B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "max-width-content": "1280px",
+                        "base-unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Poppins"],
+                        "headline-sm": ["Poppins"],
+                        "code": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .input-glow:focus { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); border-color: #2563EB; outline: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center gap-md">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</h1>
+</div>
+<div class="flex items-center gap-md">
+<button aria-label="Search" class="w-10 h-10 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button aria-label="notifications" class="w-10 h-10 rounded-full flex items-center justify-center text-text-secondary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border cursor-pointer">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a librarian in a well-lit modern library environment, wearing smart casual attire. Soft natural lighting from a nearby window, shallow depth of field, high quality, realistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyX4tolLFpsKXzrsukV1BNCzi74EZwJXKkCMyNntfZLRyn8febk7oJ872ITH4o92Hb8Lu2I97NoaheLqn5vUJXSleri3zSnEAQ7xRL1R1LAZzZGTOm-JjEXhHHl8BjxgXuOVExDZI7cIO_PzzRlN7DEfXAK7r1M-j21JlBVAYyfjbQJTFR5UPoHDtUvEqKxyaTonX2tZJa10Befg__MqOKsUAQbUITfjoEVlpPek_lSrC4tjrSs8UC">
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border bg-surface">
+<div class="mb-lg pb-md border-b border-border">
+<div class="flex items-center gap-sm mb-xs">
+<img alt="Librarian profile picture" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a librarian in a well-lit modern library environment, wearing smart casual attire. Soft natural lighting from a nearby window, shallow depth of field, high quality, realistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOwUrUQ2LutiAzN_x6F_TOl55jyCW7Ws4Tb36gz-jHT2mYvSccxdWzZZItVRvMkpOI3yt5--Ph4vY-k_TyZYXGTTV7jSC-kbK9MCyVVaA_fTXcxFG3dwpvzKTr6Hdjw3KHsaW3mupnP9-3I8hhqd9fJ1jXULkFxWsssHEK5dm3Fn3N3WWlyMg9pcMOzlYD_Zgpyhe-vSJh6T-0Sor1OjQeoysVdK2wNVkcm2Y9xH3HgDdobPlnseD_">
+<div>
+<h2 class="text-label-md font-label-md font-bold text-text-primary">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-sm overflow-y-auto">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-label-md font-label-md">Book Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Member Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">handshake</span>
+<span class="text-label-md font-label-md">Borrowings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">keyboard_return</span>
+<span class="text-label-md font-label-md">Returns</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all mt-auto mb-xs" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-border flex flex-col gap-sm">
+<button class="w-full bg-primary-container text-on-primary py-sm rounded-[10px] text-label-md font-label-md font-bold flex items-center justify-center gap-sm hover:shadow-[0_4px_12px_rgba(37,99,235,0.2)] transition-shadow">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span> Add New Book
+                </button>
+<div class="flex justify-between mt-sm">
+<a class="flex items-center gap-xs text-text-secondary hover:text-primary text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined" style="font-size: 16px;">help</span> Help Center
+                    </a>
+<a class="flex items-center gap-xs text-text-secondary hover:text-error text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined" style="font-size: 16px;">logout</span> Logout
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop bg-background overflow-x-hidden min-h-[calc(100vh-64px)]">
+<div class="max-w-max-width-content mx-auto w-full">
+<!-- Breadcrumbs & Header -->
+<div class="mb-lg flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-label-sm font-label-sm text-text-secondary">
+<a class="hover:text-primary transition-colors" href="#">Book Management</a>
+<span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span class="text-text-primary">Add New Book</span>
+</div>
+<div class="flex justify-between items-end">
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary">Add New Book</h2>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-border text-text-secondary rounded-[10px] text-label-md font-label-md hover:bg-surface transition-colors" type="button">Cancel</button>
+<button class="px-md py-sm bg-primary-container text-on-primary rounded-[10px] text-label-md font-label-md hover:shadow-[0_4px_12px_rgba(37,99,235,0.2)] transition-shadow" form="addBookForm" type="submit">Save Book</button>
+</div>
+</div>
+</div>
+<!-- Form Layout Grid -->
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start" id="addBookForm">
+<!-- Left Column: Primary Details -->
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<!-- Core Information Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">Core Information</h3>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="title">Book Title <span class="text-error">*</span></label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline" id="title" name="title" placeholder="e.g., The Design of Everyday Things" required="" type="text">
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary flex justify-between" for="isbn">
+<span>ISBN <span class="text-error">*</span></span>
+</label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary font-code placeholder:text-outline" id="isbn" name="isbn" pattern="^(?=(?:\D*\d){10}(?:(?:\D*\d){3})?$)[\d-]+$" placeholder="13-digit ISBN" required="" type="text">
+<p class="text-label-sm font-label-sm text-text-secondary mt-xs flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">info</span>
+                                        Must be a valid 10 or 13 digit ISBN.
+                                    </p>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="publicationYear">Publication Year</label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline" id="publicationYear" max="2099" min="1000" name="publicationYear" placeholder="YYYY" type="number">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary" for="author">Author <span class="text-error">*</span></label>
+<select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary appearance-none cursor-pointer" id="author" name="author" required="">
+<option disabled="" selected="" value="">Select or search author...</option>
+<option value="1">Don Norman</option>
+<option value="2">Dieter Rams</option>
+<option value="3">Steve Krug</option>
+<option value="new">+ Add New Author</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary" for="publisher">Publisher</label>
+<select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary appearance-none cursor-pointer" id="publisher" name="publisher">
+<option disabled="" selected="" value="">Select publisher...</option>
+<option value="1">Basic Books</option>
+<option value="2">O'Reilly Media</option>
+<option value="3">Penguin Random House</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- Synopsis Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">Description &amp; Synopsis</h3>
+<div class="flex flex-col gap-xs">
+<textarea class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline resize-y" id="description" name="description" placeholder="Enter a brief summary or synopsis of the book..." rows="5"></textarea>
+</div>
+</div>
+</div>
+<!-- Right Column: Secondary Details & Upload -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<!-- Cover Upload Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md items-center text-center">
+<h3 class="text-headline-sm font-headline-sm text-text-primary w-full text-left border-b border-border pb-xs mb-sm">Book Cover</h3>
+<div class="w-full aspect-[2/3] max-w-[200px] border-2 border-dashed border-outline-variant rounded-xl bg-surface-container flex flex-col items-center justify-center p-md cursor-pointer hover:border-primary hover:bg-surface-container-high transition-colors group relative overflow-hidden" id="drop-zone">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" style="font-size: 48px; font-variation-settings: 'FILL' 0;">add_photo_alternate</span>
+<p class="text-label-sm font-label-sm text-text-secondary mt-sm group-hover:text-primary transition-colors">Drag &amp; drop cover image here<br>or click to browse</p>
+<p class="text-[10px] text-outline mt-xs">JPG, PNG up to 5MB</p>
+<input accept="image/jpeg, image/png" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="coverImage" name="coverImage" type="file">
+</div>
+</div>
+<!-- Classification & Location Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">Classification &amp; Inventory</h3>
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary" for="category">Category / Genre <span class="text-error">*</span></label>
+<select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary appearance-none cursor-pointer" id="category" name="category" required="">
+<option disabled="" selected="" value="">Select category...</option>
+<option value="design">Design &amp; Architecture</option>
+<option value="cs">Computer Science</option>
+<option value="lit">Literature &amp; Fiction</option>
+<option value="sci">Science &amp; Math</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="shelfLocation">Shelf Location</label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline font-code uppercase" id="shelfLocation" name="shelfLocation" placeholder="e.g., A2-R4-S1" type="text">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="stockQuantity">Stock Quantity <span class="text-error">*</span></label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary" id="stockQuantity" min="1" name="stockQuantity" required="" type="number" value="1">
+</div>
+</div>
+</div>
+</form>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 bg-background border-t border-border pb-safe">
+<a class="flex flex-col items-center gap-xs p-xs text-text-secondary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-xs text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-label-sm font-bold">Books</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-xs text-text-secondary" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-label-sm">Members</span>
+</a>
+<a class="flex flex-col items-center gap-xs p-xs text-text-secondary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-label-sm">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple drag and drop visual feedback script
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('coverImage');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropZone.classList.add('border-primary', 'bg-surface-container-high');
+        }
+
+        function unhighlight(e) {
+            dropZone.classList.remove('border-primary', 'bg-surface-container-high');
+        }
+    </script>
+</body></html>

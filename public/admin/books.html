@@ -1,0 +1,421 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LibrAspire - Book Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error-container": "#ffdad6",
+                      "success": "#22C55E",
+                      "tertiary-container": "#6b6e70",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "warning": "#F59E0B",
+                      "error": "#EF4444",
+                      "tertiary": "#525657",
+                      "secondary-container": "#64a8fe",
+                      "background": "#FFFFFF",
+                      "outline": "#737686",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "text-primary": "#1E293B",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#00174b",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-primary-container": "#eeefff",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "text-secondary": "#475569",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#003c70",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "base-unit": "4px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+<script src="/js/auth.js"></script>
+<script>
+  // Route Guard
+  const auth = guardRoute('LIBRARIAN');
+</script>
+</head>
+<body class="bg-background text-text-primary antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant flat no shadows">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Toggle (hidden on md+) -->
+<button class="md:hidden text-text-secondary hover:text-primary p-sm rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</div>
+</div>
+<div class="flex-1 max-w-md mx-gutter hidden md:block">
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm p-xs rounded-full pr-sm">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover bg-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6TCmO8d3gBWw0nZi7z1Zrka25DBBGWOS86PEN6GEd1zAFIG1Lbl0v3nP2WLTXHr4spizKYNcEOAcZe39mVghZDp3FHmra2EHtXKwaMdzn4kh2tE32TybK5SuyAdB2ECiHYdLWjV_OdXuLl4MYtvzyegHd1z0TumGM8lOOE-bypDmXsFKTuKlytFbVC_Agx2N_nDpP859b2G5IrZImiX5GSZp5DYkeBdw7xTDGRy2qdy04_wGZN2Ke">
+<span class="text-label-md font-label-md hidden md:block text-text-secondary" data-user-name>Librarian</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40 flat no shadows">
+<div class="flex items-center gap-md mb-lg p-sm">
+<img alt="Librarian profile picture" class="w-10 h-10 rounded-full object-cover bg-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUZky5xDgnwZ1Ctl3VL-uuBpmojBYBH4y1r9PPPlPjsfy-Unb9o66i-9AdZSdT4gFX-CfHGWQGPSW3Bi8oi4fTNPpdH5I6Rt2TgVqjqfJ9LlHk7iONcWTQAJITIKovUCbl3Yc_pa5urCGeP93ojVj4nUutOenTAbhBRPYPd0vDElTA2W4mEyg1_P1eQ-1H4IsMSJORXQLJ3TdgDSHfSVDjHRdasr3b6y5BhcVu0NglxLQA-3VBvP9n">
+<div>
+<h2 class="text-label-md font-label-md font-bold text-text-primary">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<button onclick="redirect('/admin/add-book.html')" class="w-full bg-primary-container text-on-primary py-sm rounded-[10px] text-label-md font-label-md mb-lg hover:bg-primary/90 transition-colors shadow-sm flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add New Book
+            </button>
+<div class="flex-1 overflow-y-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant text-label-md font-label-md translate-x-1 transition-transform" href="/admin/books.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+                    Book Management
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/categories-shelves.html">
+<span class="material-symbols-outlined">shelves</span>
+                    Categories &amp; Shelves
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/authors-publishers.html">
+<span class="material-symbols-outlined">face</span>
+                    Authors &amp; Publishers
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/members.html">
+<span class="material-symbols-outlined">group</span>
+                    Member Management
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/transactions.html">
+<span class="material-symbols-outlined">handshake</span>
+                    Transactions
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/reports.html">
+<span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/audit-logs.html">
+<span class="material-symbols-outlined">receipt_long</span>
+                    Audit Logs
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="/admin/settings.html">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+<div class="pt-md border-t border-border mt-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#" data-logout>
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop overflow-x-hidden bg-background">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-text-primary">Book Management</h1>
+<p class="text-body-sm font-body-sm text-text-secondary mt-xs">Manage catalog, inventory, and book details.</p>
+</div>
+<button onclick="redirect('/admin/add-book.html')" class="bg-primary-container text-on-primary px-lg py-sm rounded-[10px] text-label-md font-label-md hover:bg-primary transition-colors shadow-sm flex items-center justify-center gap-xs w-full md:w-auto">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add New Book
+                </button>
+</div>
+<!-- Search & Filters -->
+<div class="bg-surface p-md rounded-[12px] mb-gutter flex flex-col lg:flex-row gap-md items-end border border-border">
+<div class="w-full lg:flex-1 relative">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Search Books</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input id="searchInput" oninput="goToPage(1)" class="w-full bg-background pl-10 pr-sm py-sm rounded-[8px] border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm transition-shadow" placeholder="Title, ISBN, or Keywords" type="text">
+</div>
+</div>
+<div class="w-full lg:w-48">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Category</label>
+<select id="categoryFilter" onchange="goToPage(1)" class="w-full bg-background px-sm py-sm rounded-[8px] border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm transition-shadow">
+<option value="">All Categories</option>
+</select>
+</div>
+<div class="w-full lg:w-48">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Status</label>
+<select id="statusFilter" onchange="goToPage(1)" class="w-full bg-background px-sm py-sm rounded-[8px] border-border focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm transition-shadow">
+<option value="">All Statuses</option>
+<option value="AVAILABLE">Available</option>
+<option value="UNAVAILABLE">Unavailable</option>
+<option value="ARCHIVED">Archived</option>
+</select>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-background rounded-[12px] border border-border overflow-hidden flat no shadows">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface border-b border-border text-label-md font-label-md text-text-secondary">
+<th class="p-md font-semibold">ISBN</th>
+<th class="p-md font-semibold">Title</th>
+<th class="p-md font-semibold">Author</th>
+<th class="p-md font-semibold">Category</th>
+<th class="p-md font-semibold">Stock</th>
+<th class="p-md font-semibold">Status</th>
+<th class="p-md font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="booksTableBody" class="text-body-sm font-body-sm">
+<!-- Dynamically populated -->
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-md border-t border-border bg-background">
+<span id="paginationInfo" class="text-label-sm font-label-sm text-text-secondary">Showing 0 to 0 of 0 entries</span>
+<div id="paginationArea" class="flex items-center gap-xs">
+<!-- Dynamically populated -->
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+  let currentPage = 1;
+  let currentLimit = 10;
+
+  async function loadCategories() {
+    try {
+      const res = await fetch('/api/v1/categories', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        const select = document.getElementById('categoryFilter');
+        select.innerHTML = '<option value="">All Categories</option>';
+        data.data.forEach(cat => {
+          select.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+        });
+      }
+    } catch (e) {
+      console.error('Failed to load categories:', e);
+    }
+  }
+
+  async function loadBooks() {
+    const search = document.getElementById('searchInput').value;
+    const categoryId = document.getElementById('categoryFilter').value;
+    const status = document.getElementById('statusFilter').value;
+
+    try {
+      const queryParams = new URLSearchParams({
+        page: currentPage,
+        limit: currentLimit,
+        search,
+        categoryId,
+        status
+      });
+
+      const res = await fetch(`/api/v1/books?${queryParams}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        renderBooksTable(data.data);
+        renderPagination(data.pagination);
+      }
+    } catch (e) {
+      console.error('Failed to load books:', e);
+    }
+  }
+
+  function renderBooksTable(books) {
+    const tbody = document.getElementById('booksTableBody');
+    tbody.innerHTML = '';
+
+    if (books.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="p-md text-center text-text-secondary">No books found in catalog.</td></tr>';
+      return;
+    }
+
+    books.forEach(book => {
+      const coverUrl = book.coverImage || 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=120';
+      const statusClass = book.status === 'AVAILABLE' ? 'bg-success/10 text-success' : 
+                          book.status === 'UNAVAILABLE' ? 'bg-warning/10 text-warning' : 'bg-error/10 text-error';
+
+      tbody.innerHTML += `
+        <tr class="border-b border-border hover:bg-surface-container-low transition-colors even:bg-surface">
+          <td class="p-md font-code text-text-secondary">${book.isbn || '-'}</td>
+          <td class="p-md font-medium text-text-primary flex items-center gap-sm">
+            <img src="${coverUrl}" class="w-8 h-12 rounded border border-border object-cover flex-shrink-0" alt="Book cover">
+            <span>${book.title}</span>
+          </td>
+          <td class="p-md text-text-secondary">${book.author}</td>
+          <td class="p-md text-text-secondary">${book.category}</td>
+          <td class="p-md text-text-secondary">${book.stockAvailable} / ${book.stockTotal}</td>
+          <td class="p-md">
+            <span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm ${statusClass}">
+              ${book.status}
+            </span>
+          </td>
+          <td class="p-md text-right whitespace-nowrap">
+            <button onclick="editBook(${book.id})" class="p-xs text-text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+            <button onclick="deleteBook(${book.id})" class="p-xs text-text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  function renderPagination(pagination) {
+    const el = document.getElementById('paginationArea');
+    el.innerHTML = '';
+
+    const startEntry = pagination.totalItems === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
+    const endEntry = Math.min(pagination.page * pagination.limit, pagination.totalItems);
+    document.getElementById('paginationInfo').textContent = `Showing ${startEntry} to ${endEntry} of ${pagination.totalItems} entries`;
+
+    // Left chevron
+    el.innerHTML += `
+      <button onclick="goToPage(${pagination.page - 1})" class="p-xs text-text-secondary hover:bg-surface-container rounded transition-colors disabled:opacity-50" ${pagination.page === 1 ? 'disabled' : ''}>
+        <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+      </button>
+    `;
+
+    // Page numbers
+    for (let i = 1; i <= pagination.totalPages; i++) {
+      if (i === pagination.page) {
+        el.innerHTML += `<button class="w-8 h-8 flex items-center justify-center rounded bg-primary-container text-on-primary text-label-sm font-label-sm">${i}</button>`;
+      } else {
+        el.innerHTML += `<button onclick="goToPage(${i})" class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container text-text-secondary text-label-sm font-label-sm transition-colors">${i}</button>`;
+      }
+    }
+
+    // Right chevron
+    el.innerHTML += `
+      <button onclick="goToPage(${pagination.page + 1})" class="p-xs text-text-secondary hover:bg-surface-container rounded transition-colors disabled:opacity-50" ${pagination.page === pagination.totalPages ? 'disabled' : ''}>
+        <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+      </button>
+    `;
+  }
+
+  function goToPage(page) {
+    currentPage = page;
+    loadBooks();
+  }
+
+  function editBook(id) {
+    redirect(`/admin/add-book.html?id=${id}`);
+  }
+
+  async function deleteBook(id) {
+    if (!confirm('Are you sure you want to delete this book?')) return;
+    try {
+      const res = await fetch(`/api/v1/books/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to delete book');
+      alert('Book deleted successfully');
+      loadBooks();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // Initial Load
+  loadCategories();
+  loadBooks();
+</script>
+</body></html>

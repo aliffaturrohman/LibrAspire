@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Member Profile - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "tertiary-container": "#6b6e70",
+                      "success": "#22C55E",
+                      "error": "#EF4444",
+                      "on-error": "#ffffff",
+                      "primary-container": "#2563eb",
+                      "outline-variant": "#c3c6d7",
+                      "surface": "#F8FAFC",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "inverse-surface": "#213145",
+                      "on-secondary-fixed": "#001c39",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container-low": "#eff4ff",
+                      "outline": "#737686",
+                      "surface-tint": "#0053db",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "primary": "#004ac6",
+                      "on-secondary-fixed-variant": "#004883",
+                      "on-secondary-container": "#003c70",
+                      "background": "#FFFFFF",
+                      "on-primary-fixed": "#00174b",
+                      "on-tertiary-container": "#eff1f3",
+                      "warning": "#F59E0B",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container": "#e5eeff",
+                      "on-surface": "#0b1c30",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "secondary": "#0060ac",
+                      "surface-bright": "#f8f9ff",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#eeefff",
+                      "on-surface-variant": "#434655",
+                      "tertiary": "#525657",
+                      "text-primary": "#1E293B",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-background": "#0b1c30",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "text-secondary": "#475569",
+                      "secondary-container": "#64a8fe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px",
+                      "base-unit": "4px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "2xl": "48px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Poppins"],
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-xl": ["Poppins"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "headline-sm": ["Poppins"],
+                      "code": ["JetBrains Mono"],
+                      "headline-md": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+      }
+          },
+        }
+      </script>
+<style>
+          .soft-shadow {
+              box-shadow: 0 8px 20px rgba(0,0,0,.08);
+          }
+      </style>
+</head>
+<body class="bg-background text-text-primary font-body-md h-screen flex overflow-hidden">
+<!-- TopNavBar (Simulated for fixed-fluid hybrid grid requirement, hidden on md up if using full sidenav structure, but kept per style guidance for shell) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary dark:text-primary-fixed hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-text-secondary dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-border">
+<img alt="User profile avatar" class="object-cover w-full h-full" data-alt="A highly detailed close-up portrait of a young professional in a modern library setting. Bright, natural lighting highlights the face, creating a welcoming and modern aesthetic consistent with a light-mode corporate design system. The background is softly blurred showing bookshelves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC89IgnlZduFpc7MaWIKpIb2D3DWXFWmEMT_kxOuyBGUH5Gfgig_ZqvglGkWC03j5eMnVx_kfcGs5-_Ts_pDivSymvbY0oikcAAlgIrUl9xDO4bbzJ3b24pg9ELeqLDrZKn_Mc1LOLBCB50kwsBuyqiGs-_tsOOLMr_8Jv73nAJ5grzpquLQtZ5VAkZck5AwR01PA-jggfZUd2E4OewRm0pcFLfX4tXY9MbR5efMTrMK6y4yCU60vBA">
+</div>
+</div>
+</header>
+<!-- SideNavBar (Member Portal) -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40">
+<div class="flex items-center gap-4 mb-8 p-2">
+<div class="h-12 w-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Member profile picture" class="object-cover w-full h-full" data-alt="A highly detailed close-up portrait of a young professional in a modern library setting. Bright, natural lighting highlights the face, creating a welcoming and modern aesthetic consistent with a light-mode corporate design system. The background is softly blurred showing bookshelves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHZRRQC06hV91YE5fDaIRU4aoV5_rv9cOfsGHUkLQzE41tl2mK6H6bnwaauwvOHs9nlgLP0AbDhc4w5ZG1sQtbYeKWdZv9O-Haj0n2LxVEnvSBk5BIiWGp9hUEteGxjY37ukv6lOh9r9GZMQ9je0NeZNRpSAL38UBMsZILcvuJHLd8bqWdtJj1qTyvF0oeqFJMyY13mUN7jtwGa0WXGFWFYQ7DoiUJczZzeTWYdnbXVuQFA0ZUasRV">
+</div>
+<div>
+<h2 class="text-label-md font-label-md font-bold text-primary dark:text-primary-fixed">Member Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">Welcome back, Alex</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">library_books</span>
+                Catalog
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">history</span>
+                Borrow History
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant text-label-md font-label-md active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 pt-4 border-t border-border dark:border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 md:ml-[260px] overflow-y-auto bg-background p-margin-mobile md:p-margin-desktop">
+<div class="max-w-max-width-content mx-auto">
+<!-- Page Header -->
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary">Profile Settings</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-1">Manage your personal information and account security.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 rounded-[10px] border border-border text-text-primary font-label-md text-label-md hover:bg-surface transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">key</span>
+                        Change Password
+                    </button>
+<button class="px-6 py-2 rounded-[10px] bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 hover:shadow-md transition-all flex items-center gap-2 soft-shadow">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+                        Edit Profile
+                    </button>
+</div>
+</div>
+<!-- Profile Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left Column: Identity Card -->
+<div class="lg:col-span-1 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-border p-8 flex flex-col items-center text-center relative overflow-hidden">
+<!-- Abstract decorative bg element -->
+<div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-surface-container-low to-transparent -z-10"></div>
+<div class="relative mb-6">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-background soft-shadow z-10 relative bg-surface">
+<img alt="Profile Picture" class="object-cover w-full h-full" data-alt="A highly detailed close-up portrait of a young professional named Alex in a modern library setting. Bright, natural lighting highlights the face, creating a welcoming and modern aesthetic consistent with a light-mode corporate design system. The background is softly blurred." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEonQxaPcMZwlSHaPZcfkebypRFh8Gt7zr_AyUHAQHwnx5kOBCVK0IXUf2hOIFFA3p8iWo2AbStsQClWjUWViCjPTemhZs9lS4lTzPL6VlS_cAquVBfdIpgrxK_5JQcF0U6lf7zBBlvtQ9Gh8dxGCWaw11j_T4bKxQ1RP9CMTN10a4gwFoCUl7e_yP2jtwR3oy2JCMF7014rghWIvwpT7itV2Vo_o42jr4zBKuSvX5ZiRSxHpH5Bfu">
+</div>
+<button aria-label="Upload new picture" class="absolute bottom-0 right-0 bg-background border border-border rounded-full p-2 text-text-secondary hover:text-primary hover:border-primary transition-colors soft-shadow z-20">
+<span class="material-symbols-outlined" style="font-size: 16px;">photo_camera</span>
+</button>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-text-primary mb-1">Alex</h2>
+<div class="bg-surface-container-low text-primary px-3 py-1 rounded-full text-label-sm font-label-sm inline-flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined" style="font-size: 14px;">badge</span>
+                            MEM-1093
+                        </div>
+<p class="text-body-sm font-body-sm text-text-secondary mb-6">Active Member since Oct 2023</p>
+<div class="w-full flex justify-between px-4 py-3 bg-surface rounded-lg border border-border">
+<div class="flex flex-col items-center">
+<span class="text-headline-sm font-headline-sm text-text-primary">12</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Books Read</span>
+</div>
+<div class="w-px h-full bg-border"></div>
+<div class="flex flex-col items-center">
+<span class="text-headline-sm font-headline-sm text-text-primary">2</span>
+<span class="text-label-sm font-label-sm text-text-secondary">Currently Borrowed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Details & Settings -->
+<div class="lg:col-span-2 flex flex-col gap-lg">
+<!-- Personal Information Card -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-border p-8">
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_book</span>
+                            Personal Information
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-text-secondary">Full Name</label>
+<div class="px-4 py-3 rounded-lg border border-border bg-surface text-text-primary text-body-md font-body-md">
+                                    Alex
+                                </div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-text-secondary">Member ID</label>
+<div class="px-4 py-3 rounded-lg border border-border bg-surface text-text-secondary text-body-md font-body-md cursor-not-allowed">
+                                    MEM-1093
+                                </div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-text-secondary">Email Address</label>
+<div class="px-4 py-3 rounded-lg border border-border bg-surface text-text-primary text-body-md font-body-md flex justify-between items-center">
+                                    alex@example.com
+                                    <span class="material-symbols-outlined text-success" style="font-size: 18px;" title="Verified">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-md font-label-md text-text-secondary">Phone Number</label>
+<div class="px-4 py-3 rounded-lg border border-border bg-surface text-text-primary text-body-md font-body-md">
+                                    +62 812 3456 7890
+                                </div>
+</div>
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="text-label-md font-label-md text-text-secondary">Physical Address</label>
+<div class="px-4 py-3 rounded-lg border border-border bg-surface text-text-primary text-body-md font-body-md min-h-[80px]">
+                                    123 Library Way, Knowledge District, Jakarta, 12345, Indonesia
+                                </div>
+</div>
+</div>
+</div>
+<!-- Account Preferences Card (Optional extension for realism) -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow border border-border p-8">
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                            Preferences
+                        </h3>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center py-3 border-b border-border">
+<div>
+<p class="text-body-md font-body-md font-semibold text-text-primary">Email Notifications</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Receive updates on due dates and reservations.</p>
+</div>
+<button aria-pressed="true" class="w-12 h-6 rounded-full bg-primary-container relative transition-colors">
+<span class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full transition-transform"></span>
+</button>
+</div>
+<div class="flex justify-between items-center py-3">
+<div>
+<p class="text-body-md font-body-md font-semibold text-text-primary">Reading History Visibility</p>
+<p class="text-body-sm font-body-sm text-text-secondary">Allow librarians to recommend books based on history.</p>
+</div>
+<button aria-pressed="false" class="w-12 h-6 rounded-full bg-border relative transition-colors">
+<span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform shadow-sm"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

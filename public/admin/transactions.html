@@ -1,0 +1,640 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LibrAspire - Transactions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error-container": "#ffdad6",
+                      "success": "#22C55E",
+                      "tertiary-container": "#6b6e70",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "warning": "#F59E0B",
+                      "error": "#EF4444",
+                      "tertiary": "#525657",
+                      "secondary-container": "#64a8fe",
+                      "background": "#FFFFFF",
+                      "outline": "#737686",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "text-primary": "#1E293B",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#00174b",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-primary-container": "#eeefff",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "text-secondary": "#475569",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#003c70",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "base-unit": "4px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+<script src="/js/auth.js"></script>
+<script>
+  const auth = guardRoute('LIBRARIAN');
+</script>
+</head>
+<body class="bg-background text-text-primary antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center gap-md">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm p-xs rounded-full pr-sm">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6TCmO8d3gBWw0nZi7z1Zrka25DBBGWOS86PEN6GEd1zAFIG1Lbl0v3nP2WLTXHr4spizKYNcEOAcZe39mVghZDp3FHmra2EHtXKwaMdzn4kh2tE32TybK5SuyAdB2ECiHYdLWjV_OdXuLl4MYtvzyegHd1z0TumGM8lOOE-bypDmXsFKTuKlytFbVC_Agx2N_nDpP859b2G5IrZImiX5GSZp5DYkeBdw7xTDGRy2qdy04_wGZN2Ke">
+<span class="text-label-md font-label-md hidden md:block text-text-secondary" data-user-name>Librarian</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border bg-surface">
+<div class="flex items-center gap-md mb-lg p-sm">
+<img alt="Librarian profile picture" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUZky5xDgnwZ1Ctl3VL-uuBpmojBYBH4y1r9PPPlPjsfy-Unb9o66i-9AdZSdT4gFX-CfHGWQGPSW3Bi8oi4fTNPpdH5I6Rt2TgVqjqfJ9LlHk7iONcWTQAJITIKovUCbl3Yc_pa5urCGeP93ojVj4nUutOenTAbhBRPYPd0vDElTA2W4mEyg1_P1eQ-1H4IsMSJORXQLJ3TdgDSHfSVDjHRdasr3b6y5BhcVu0NglxLQA-3VBvP9n">
+<div>
+<h2 class="text-label-md font-label-md font-bold text-text-primary">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<button onclick="redirect('/admin/add-book.html')" class="w-full bg-primary-container text-on-primary py-sm rounded-[10px] text-label-md font-label-md mb-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span> Add New Book
+</button>
+<div class="flex-1 overflow-y-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/dashboard.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/books.html">
+<span class="material-symbols-outlined">menu_book</span> Book Management
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/categories-shelves.html">
+<span class="material-symbols-outlined">shelves</span> Categories &amp; Shelves
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/authors-publishers.html">
+<span class="material-symbols-outlined">face</span> Authors &amp; Publishers
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/members.html">
+<span class="material-symbols-outlined">group</span> Member Management
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-surface-container-high text-label-md font-label-md translate-x-1" href="/admin/transactions.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span> Transactions
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/reports.html">
+<span class="material-symbols-outlined">assessment</span> Reports
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/audit-logs.html">
+<span class="material-symbols-outlined">receipt_long</span> Audit Logs
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/settings.html">
+<span class="material-symbols-outlined">settings</span> Settings
+</a>
+</div>
+<div class="pt-md border-t border-border mt-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#" data-logout>
+<span class="material-symbols-outlined">logout</span> Logout
+</a>
+</div>
+</nav>
+
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop overflow-x-hidden bg-background">
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md border-b border-border pb-md">
+    <div>
+      <h1 class="text-headline-lg font-headline-lg text-text-primary">Transactions Portal</h1>
+      <p class="text-body-sm font-body-sm text-text-secondary mt-xs">Record book borrowings and process returned books with instant fine calculations.</p>
+    </div>
+  </div>
+
+  <!-- Tabs Navigation -->
+  <div class="flex border-b border-border mb-lg">
+    <button onclick="switchTab('list')" id="tab-list" class="px-md py-sm border-b-2 border-primary text-primary text-label-md font-semibold transition-colors focus:outline-none">Active Borrowings</button>
+    <button onclick="switchTab('new')" id="tab-new" class="px-md py-sm border-b-2 border-transparent text-text-secondary hover:text-primary text-label-md font-semibold transition-colors focus:outline-none">Borrow Books (Counter)</button>
+  </div>
+
+  <!-- Tab Contents -->
+
+  <!-- Tab 1: Borrowings List -->
+  <div id="content-list" class="flex flex-col gap-md">
+    <!-- Search / Filter -->
+    <div class="bg-surface p-md rounded-[12px] border border-border flex flex-col md:flex-row gap-md items-end soft-shadow">
+      <div class="w-full md:flex-1 relative">
+        <label class="block text-label-md font-label-md text-text-primary mb-xs">Search Transaction</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+          <input id="searchInput" oninput="loadTransactions()" class="w-full bg-background pl-10 pr-sm py-sm rounded-[8px] border-border text-body-sm font-body-sm" placeholder="Search by TRX Code, Member name or number..." type="text">
+        </div>
+      </div>
+      <div class="w-full md:w-48">
+        <label class="block text-label-md font-label-md text-text-primary mb-xs">Status</label>
+        <select id="statusFilter" onchange="loadTransactions()" class="w-full bg-background px-sm py-sm rounded-[8px] border-border text-body-sm font-body-sm">
+          <option value="">All Transactions</option>
+          <option value="BORROWED" selected>Borrowed</option>
+          <option value="RETURNED">Returned</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-background rounded-[12px] border border-border overflow-hidden soft-shadow">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[800px]">
+          <thead>
+            <tr class="bg-surface border-b border-border text-label-md font-label-md text-text-secondary">
+              <th class="p-md">TRX Code</th>
+              <th class="p-md">Member</th>
+              <th class="p-md">Borrow Date</th>
+              <th class="p-md">Due Date</th>
+              <th class="p-md text-center">Books</th>
+              <th class="p-md">Status</th>
+              <th class="p-md text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTableBody" class="text-body-sm">
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: New Borrowing Form -->
+  <div id="content-new" class="hidden max-w-2xl bg-surface p-lg rounded-[12px] border border-border soft-shadow flex flex-col gap-md">
+    <h2 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">New Book Loan</h2>
+    <form id="borrowForm" class="flex flex-col gap-md">
+      <!-- Member Search Dropdown -->
+      <div class="flex flex-col gap-xs relative">
+        <label class="text-label-md font-label-md text-text-primary" for="borrowMember">Select Member <span class="text-error">*</span></label>
+        <select id="borrowMember" class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md appearance-none cursor-pointer" required>
+          <option disabled selected value="">Select member...</option>
+        </select>
+        <span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+      </div>
+
+      <!-- Notes -->
+      <div class="flex flex-col gap-xs">
+        <label class="text-label-md font-label-md text-text-primary" for="borrowNotes">Transaction Notes</label>
+        <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md" id="borrowNotes" placeholder="e.g. Skripsi, Tugas Akhir">
+      </div>
+
+      <!-- Book List Builder -->
+      <div class="flex flex-col gap-xs mt-sm">
+        <label class="text-label-md font-label-md text-text-primary flex justify-between items-center">
+          <span>Selected Books to Borrow</span>
+          <button type="button" onclick="addBookRow()" class="text-primary text-label-sm font-bold flex items-center gap-xs hover:underline">
+            <span class="material-symbols-outlined text-[16px]">add_circle</span> Add Book
+          </button>
+        </label>
+        <div id="bookRowsContainer" class="flex flex-col gap-sm">
+          <!-- Dynamic Book Rows -->
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-sm pt-sm border-t border-border mt-md">
+        <button onclick="resetBorrowForm()" type="button" class="px-md py-sm border border-border rounded-[10px] text-label-md text-text-secondary hover:bg-background">Reset</button>
+        <button type="submit" class="px-lg py-sm bg-primary-container text-on-primary rounded-[10px] text-label-md hover:bg-primary font-semibold">Confirm Borrowing</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal: Detail Transaction & Process Return -->
+  <div id="detailModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-md backdrop-blur-sm">
+    <div class="bg-background w-full max-w-xl rounded-xl overflow-hidden soft-shadow border border-border flex flex-col">
+      <div class="bg-surface p-md border-b border-border flex justify-between items-center">
+        <h3 class="text-headline-sm font-headline-sm text-text-primary">Transaction Details</h3>
+        <button onclick="closeDetailModal()" class="text-text-secondary hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="detailContent" class="p-lg flex flex-col gap-md">
+        <!-- Dynamic detail details -->
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+  let activeTab = 'list';
+  let membersList = [];
+  let booksList = [];
+
+  function switchTab(tab) {
+    activeTab = tab;
+    
+    const tabList = document.getElementById('tab-list');
+    const tabNew = document.getElementById('tab-new');
+    const contentList = document.getElementById('content-list');
+    const contentNew = document.getElementById('content-new');
+
+    if (tab === 'list') {
+      tabList.classList.add('border-primary', 'text-primary');
+      tabList.classList.remove('border-transparent', 'text-text-secondary');
+      tabNew.classList.remove('border-primary', 'text-primary');
+      tabNew.classList.add('border-transparent', 'text-text-secondary');
+      contentList.classList.remove('hidden');
+      contentNew.classList.add('hidden');
+      loadTransactions();
+    } else {
+      tabNew.classList.add('border-primary', 'text-primary');
+      tabNew.classList.remove('border-transparent', 'text-text-secondary');
+      tabList.classList.remove('border-primary', 'text-primary');
+      tabList.classList.add('border-transparent', 'text-text-secondary');
+      contentNew.classList.remove('hidden');
+      contentList.classList.add('hidden');
+      prepareNewBorrowForm();
+    }
+  }
+
+  // Load Transactions Tab
+  async function loadTransactions() {
+    const search = document.getElementById('searchInput').value;
+    const status = document.getElementById('statusFilter').value;
+
+    try {
+      const queryParams = new URLSearchParams({ search, status });
+      const res = await fetch(`/api/v1/borrowings?${queryParams}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        renderTransactions(data.data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function renderTransactions(list) {
+    const tbody = document.getElementById('transactionsTableBody');
+    tbody.innerHTML = '';
+
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="p-md text-center text-text-secondary">No transactions found.</td></tr>';
+      return;
+    }
+
+    list.forEach(t => {
+      const statusClass = t.status === 'BORROWED' ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success';
+      
+      tbody.innerHTML += `
+        <tr class="border-b border-border hover:bg-surface-container-low transition-colors even:bg-surface">
+          <td class="p-md font-code text-primary font-semibold">${t.transactionCode}</td>
+          <td class="p-md text-text-primary">
+            <div class="font-semibold">${t.memberName}</div>
+            <div class="text-[11px] text-outline">${t.memberNumber}</div>
+          </td>
+          <td class="p-md text-text-secondary">${t.borrowDate}</td>
+          <td class="p-md text-text-secondary">${t.dueDate}</td>
+          <td class="p-md text-center text-text-secondary">${t.totalBooks}</td>
+          <td class="p-md">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm ${statusClass}">
+              ${t.status}
+            </span>
+          </td>
+          <td class="p-md text-right whitespace-nowrap">
+            <button onclick="viewTransaction(${t.id})" class="bg-surface hover:bg-primary hover:text-on-primary text-primary border border-primary px-sm py-1 rounded-[6px] text-label-sm font-bold transition-all shadow-sm">
+              Manage
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  // Pre-load Form lists
+  async function prepareNewBorrowForm() {
+    try {
+      const headers = { 'Authorization': `Bearer ${auth.token}` };
+      const [membersRes, booksRes] = await Promise.all([
+        fetch('/api/v1/members', { headers }),
+        fetch('/api/v1/books?limit=100', { headers })
+      ]);
+
+      const membersData = await membersRes.json();
+      const booksData = await booksRes.json();
+
+      membersList = membersData.data || [];
+      booksList = (booksData.data || []).filter(b => b.stockAvailable > 0);
+
+      const memberSelect = document.getElementById('borrowMember');
+      memberSelect.innerHTML = '<option disabled selected value="">Select active member...</option>';
+      membersList.forEach(m => {
+        if (m.status === 'ACTIVE') {
+          memberSelect.innerHTML += `<option value="${m.id}">${m.fullName} (${m.memberNumber})</option>`;
+        }
+      });
+
+      // Clear container and add first row
+      document.getElementById('bookRowsContainer').innerHTML = '';
+      addBookRow();
+
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function addBookRow() {
+    const container = document.getElementById('bookRowsContainer');
+    const index = container.children.length;
+
+    if (index >= 5) {
+      alert('Cannot borrow more than 5 distinct books in a single transaction.');
+      return;
+    }
+
+    let bookOptions = '<option disabled selected value="">Select book...</option>';
+    booksList.forEach(b => {
+      bookOptions += `<option value="${b.id}">${b.title} [Stock: ${b.stockAvailable}]</option>`;
+    });
+
+    const div = document.createElement('div');
+    div.className = 'flex items-center gap-sm bg-background p-sm rounded-lg border border-border shadow-sm';
+    div.innerHTML = `
+      <div class="flex-1 relative">
+        <select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-sm appearance-none cursor-pointer book-select" required>
+          ${bookOptions}
+        </select>
+        <span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary text-[18px]">arrow_drop_down</span>
+      </div>
+      <div class="w-20">
+        <input type="number" min="1" value="1" class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-sm quantity-input" required>
+      </div>
+      <button type="button" onclick="this.parentElement.remove()" class="text-error hover:bg-error-container p-sm rounded-full transition-colors flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]">delete</span>
+      </button>
+    `;
+
+    container.appendChild(div);
+  }
+
+  function resetBorrowForm() {
+    document.getElementById('borrowForm').reset();
+    document.getElementById('bookRowsContainer').innerHTML = '';
+    addBookRow();
+  }
+
+  // Submit Borrow Form
+  document.getElementById('borrowForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const memberId = parseInt(document.getElementById('borrowMember').value);
+    const notes = document.getElementById('borrowNotes').value;
+
+    const bookSelects = document.querySelectorAll('.book-select');
+    const qtyInputs = document.querySelectorAll('.quantity-input');
+
+    const books = [];
+    for (let i = 0; i < bookSelects.length; i++) {
+      const bookId = parseInt(bookSelects[i].value);
+      const quantity = parseInt(qtyInputs[i].value);
+      if (bookId) {
+        books.push({ bookId, quantity });
+      }
+    }
+
+    if (books.length === 0) {
+      alert('Please select at least 1 book.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/v1/borrowings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${auth.token}`
+        },
+        body: JSON.stringify({ memberId, books, notes })
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Borrow failed');
+
+      alert('Loan transaction registered successfully!');
+      switchTab('list');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  // View Transaction details & Return books
+  async function viewTransaction(id) {
+    try {
+      const res = await fetch(`/api/v1/borrowings/${id}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        const t = data.data;
+        const detailsDiv = document.getElementById('detailContent');
+
+        let booksListHtml = '';
+        t.items.forEach(item => {
+          booksListHtml += `
+            <li class="flex justify-between items-center bg-surface p-sm rounded border border-border text-body-sm">
+              <span class="font-medium text-text-primary">${item.bookTitle}</span>
+              <span class="font-code text-text-secondary text-xs">Qty: ${item.quantity}</span>
+            </li>
+          `;
+        });
+
+        // Check if fine is due
+        const dueDateObj = new Date(t.dueDate);
+        const todayObj = new Date();
+        const diffTime = todayObj - dueDateObj;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const estimatedLateDays = diffDays > 0 ? diffDays : 0;
+        
+        // Fetch fine rate (we assume 5,000 for visual preview)
+        const estFine = estimatedLateDays * 5000;
+
+        let returnPanelHtml = '';
+        if (t.status === 'BORROWED') {
+          returnPanelHtml = `
+            <div class="bg-surface-container-low p-md rounded-lg border border-surface-variant flex flex-col gap-sm mt-md">
+              <h4 class="text-label-md font-bold text-primary flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">keyboard_return</span> Process Return Action</h4>
+              
+              <div class="grid grid-cols-2 gap-sm text-body-sm">
+                <div>Estimated Late Days: <span class="font-bold text-primary">${estimatedLateDays} days</span></div>
+                <div>Estimated Fine Amount: <span class="font-bold text-error">${estFine.toLocaleString('id-ID')} IDR</span></div>
+              </div>
+
+              <div class="flex flex-col gap-xs mt-xs">
+                <label class="text-[11px] font-semibold text-text-secondary" for="returnNotes">Return Notes</label>
+                <input id="returnNotes" class="bg-background border border-border text-body-sm px-sm py-1 rounded" placeholder="e.g. Returned in good condition">
+              </div>
+
+              <button onclick="processReturn(${t.id})" class="mt-sm bg-success text-on-primary font-bold text-label-md py-sm rounded-lg hover:shadow-lg transition-all w-full flex items-center justify-center gap-xs">
+                Confirm Book Return
+              </button>
+            </div>
+          `;
+        } else {
+          returnPanelHtml = `
+            <div class="bg-success/5 p-md rounded-lg border border-success/20 flex flex-col gap-sm mt-md">
+              <h4 class="text-label-md font-bold text-success flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">check_circle</span> Returned Details</h4>
+              <div class="grid grid-cols-2 gap-sm text-body-sm">
+                <div>Return Date: <span class="font-semibold">${t.returnDetails.returnDate}</span></div>
+                <div>Late Days: <span class="font-semibold">${t.returnDetails.lateDays} days</span></div>
+                <div class="col-span-2">Fine Paid: <span class="font-semibold text-error">${t.returnDetails.fineAmount.toLocaleString('id-ID')} IDR</span></div>
+                <div class="col-span-2">Notes: <span class="text-text-secondary italic">"${t.returnDetails.notes || '-'}"</span></div>
+              </div>
+            </div>
+          `;
+        }
+
+        detailsDiv.innerHTML = `
+          <div class="flex justify-between items-start border-b border-border pb-sm">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-text-secondary font-semibold">Transaction Code</div>
+              <h4 class="font-code text-headline-sm text-primary font-bold">${t.transactionCode}</h4>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-text-secondary font-semibold">Status</div>
+              <span class="inline-flex px-2 py-0.5 rounded-full text-label-sm font-semibold ${t.status === 'BORROWED' ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success'}">${t.status}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm text-body-sm my-sm">
+            <div>Borrower Member: <div class="font-semibold text-text-primary">${t.memberName} (${t.memberNumber})</div></div>
+            <div>Authorized Staff: <div class="font-semibold text-text-primary">${t.creatorEmail}</div></div>
+            <div>Borrow Date: <div class="font-semibold text-text-primary">${t.borrowDate}</div></div>
+            <div>Due Date: <div class="font-semibold text-text-primary">${t.dueDate}</div></div>
+          </div>
+
+          <div class="flex flex-col gap-xs mt-sm">
+            <span class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Loaned Book Items</span>
+            <ul class="flex flex-col gap-xs">
+              ${booksListHtml}
+            </ul>
+          </div>
+
+          ${returnPanelHtml}
+        `;
+
+        document.getElementById('detailModal').classList.remove('hidden');
+      }
+    } catch (e) {
+      alert('Error loading transaction details');
+    }
+  }
+
+  function closeDetailModal() {
+    document.getElementById('detailModal').classList.add('hidden');
+  }
+
+  // Action process return
+  async function processReturn(transactionId) {
+    const notes = document.getElementById('returnNotes').value;
+    try {
+      const res = await fetch('/api/v1/returns', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${auth.token}`
+        },
+        body: JSON.stringify({ transactionId, notes })
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Return processing failed');
+
+      alert('Books returned successfully and inventory updated!');
+      closeDetailModal();
+      loadTransactions();
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  // Load initial list
+  loadTransactions();
+</script>
+</body></html>

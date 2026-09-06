@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Member Portal - Borrow History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-container": "#6b6e70",
+                        "success": "#22C55E",
+                        "error": "#EF4444",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "outline-variant": "#c3c6d7",
+                        "surface": "#F8FAFC",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed": "#001c39",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#737686",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#d4e3ff",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "primary": "#004ac6",
+                        "on-secondary-fixed-variant": "#004883",
+                        "on-secondary-container": "#003c70",
+                        "background": "#FFFFFF",
+                        "on-primary-fixed": "#00174b",
+                        "on-tertiary-container": "#eff1f3",
+                        "warning": "#F59E0B",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary": "#0060ac",
+                        "surface-bright": "#f8f9ff",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#eeefff",
+                        "on-surface-variant": "#434655",
+                        "tertiary": "#525657",
+                        "text-primary": "#1E293B",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "border": "#E5E7EB",
+                        "text-secondary": "#475569",
+                        "secondary-container": "#64a8fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "max-width-content": "1280px",
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "base-unit": "4px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Poppins"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "headline-sm": ["Poppins"],
+                        "code": ["JetBrains Mono"],
+                        "headline-md": ["Poppins"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+</head>
+<body class="bg-background text-text-primary font-body-md min-h-screen">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface">
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-text-secondary dark:text-surface-variant cursor-pointer hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-2 rounded-full">notifications</span>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A small, circular avatar portrait of a modern user in a bright, clean lighting setup. The style is professional yet approachable, fitting for a library management system member portal. 1:1 aspect ratio, centered subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI0WMrhaN5-EyL9nQy5bzctSiOw4qHaVBEwF0PR-jB-Niqbr3k8D850kgfoG2i_eozFhYCyQ3Eij7QPT-btO2YZcy1DWYxFco0ZNeE1psdi10VI_2CmD1G_wb-5JGWsjBZYfKnvfZD_BkXn0u4Mworh8Hgt3M08LCLGD_7A_z97GjFblZklBiXVhT_bOUmP9dLrW7gFwn2hKDOBuQkjnd9IeS-H35bbWKo-6uRYBICrKqbYFTYNKgG">
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40">
+<div class="flex items-center gap-4 mb-xl mt-md">
+<img alt="Member profile picture" class="w-12 h-12 rounded-full object-cover" data-alt="A small, circular avatar portrait of a modern user named Alex, with a friendly expression, set against a bright, clean background. The style is professional and welcoming. 1:1 aspect ratio, centered subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb5EIdT-TdeQNaJECUwzU8S1yDa42ntM87Kk3LvWZFSEmiAwNA20wvk0UvQXhQ0x0XqEmK7P4u3RIzrlG3s3vgYKcdZ_S-C0_FKU4UgdWy3XkQDhtPs5n5vBTQZ1VjMDnokPcGJd6-bkIpUZBqCGYx1S7SD7Zzo4ADx3zFjTJ-F7D4BuWXoqVJlkFUu9XtYcrEWVm_HfIAdIU26Tmj2rvBMsl3Jbp7pksmZ1zt-giFJbQ47LD3hXlb">
+<div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">Member Portal</h2>
+<p class="text-body-sm font-body-sm text-text-secondary">Welcome back, Alex</p>
+</div>
+</div>
+<nav class="flex-1 space-y-sm">
+<a class="flex items-center gap-4 px-4 py-3 text-label-md font-label-md text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-label-md font-label-md text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">library_books</span>
+                Catalog
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-label-md font-label-md text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant rounded-lg translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+                Borrow History
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-label-md font-label-md text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+</nav>
+<div class="mt-auto space-y-sm">
+<a class="flex items-center gap-4 px-4 py-3 text-label-md font-label-md text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-label-md font-label-md text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-[260px] pt-20 md:pt-margin-desktop p-margin-mobile md:p-margin-desktop min-h-screen">
+<div class="max-w-[max-width-content] mx-auto">
+<header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg hidden md:block">Borrow History</h1>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile md:hidden">Borrow History</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-2">Track your past and current library loans.</p>
+</div>
+<div class="flex gap-4 items-center">
+<div class="relative">
+<select class="appearance-none bg-surface border border-border text-text-primary text-body-sm font-body-sm rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+<option value="all">All Years</option>
+<option value="2023">2023</option>
+<option value="2022">2022</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface border border-border text-text-primary text-body-sm font-body-sm rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+<option value="all">All Statuses</option>
+<option value="returned">Returned</option>
+<option value="overdue">Overdue</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+</div>
+</header>
+<div class="bg-surface-container-lowest rounded-xl soft-shadow overflow-hidden border border-border">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-label-md font-label-md text-text-secondary border-b border-border">
+<th class="py-4 px-6 font-semibold">Judul Buku</th>
+<th class="py-4 px-6 font-semibold">Tanggal Pinjam</th>
+<th class="py-4 px-6 font-semibold">Tanggal Kembali</th>
+<th class="py-4 px-6 font-semibold">Durasi</th>
+<th class="py-4 px-6 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm">
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6">
+<div class="font-medium text-text-primary">The Pragmatic Programmer</div>
+<div class="text-text-secondary text-label-sm font-label-sm mt-1">David Thomas, Andrew Hunt</div>
+</td>
+<td class="py-4 px-6 text-text-secondary">12 Oct 2023</td>
+<td class="py-4 px-6 text-text-secondary">26 Oct 2023</td>
+<td class="py-4 px-6 text-text-secondary">14 Days</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-success/10 text-success">
+                                        Returned
+                                    </span>
+</td>
+</tr>
+<tr class="bg-surface border-b border-border hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6">
+<div class="font-medium text-text-primary">Design of Everyday Things</div>
+<div class="text-text-secondary text-label-sm font-label-sm mt-1">Don Norman</div>
+</td>
+<td class="py-4 px-6 text-text-secondary">01 Nov 2023</td>
+<td class="py-4 px-6 text-text-secondary">15 Nov 2023</td>
+<td class="py-4 px-6 text-text-secondary">14 Days</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-error/10 text-error">
+                                        Overdue
+                                    </span>
+</td>
+</tr>
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6">
+<div class="font-medium text-text-primary">Clean Code</div>
+<div class="text-text-secondary text-label-sm font-label-sm mt-1">Robert C. Martin</div>
+</td>
+<td class="py-4 px-6 text-text-secondary">15 Sep 2023</td>
+<td class="py-4 px-6 text-text-secondary">29 Sep 2023</td>
+<td class="py-4 px-6 text-text-secondary">14 Days</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-success/10 text-success">
+                                        Returned
+                                    </span>
+</td>
+</tr>
+<tr class="bg-surface border-b border-border hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6">
+<div class="font-medium text-text-primary">Refactoring UI</div>
+<div class="text-text-secondary text-label-sm font-label-sm mt-1">Adam Wathan, Steve Schoger</div>
+</td>
+<td class="py-4 px-6 text-text-secondary">05 Aug 2023</td>
+<td class="py-4 px-6 text-text-secondary">19 Aug 2023</td>
+<td class="py-4 px-6 text-text-secondary">14 Days</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-success/10 text-success">
+                                        Returned
+                                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Mobile Bottom Nav Placeholder (if needed based on logic, but SideNav is specified. Kept clean without it as SideNav handles desktop and TopNav handles mobile header) -->
+</div>
+</main>
+</body></html>
