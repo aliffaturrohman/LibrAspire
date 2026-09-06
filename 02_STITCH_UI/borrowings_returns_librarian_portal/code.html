@@ -1,0 +1,321 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LibrAspire - Transactions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-secondary": "#475569",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface": "#F8FAFC",
+                        "on-secondary-container": "#003c70",
+                        "inverse-surface": "#213145",
+                        "on-surface-variant": "#434655",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary-fixed": "#001c39",
+                        "background": "#FFFFFF",
+                        "primary": "#004ac6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "warning": "#F59E0B",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "outline": "#737686",
+                        "border": "#E5E7EB",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-container": "#eeefff",
+                        "success": "#22C55E",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0b1c30",
+                        "error": "#EF4444",
+                        "surface-container": "#e5eeff",
+                        "text-primary": "#1E293B",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#64a8fe",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-tint": "#0053db",
+                        "on-secondary-fixed-variant": "#004883",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525657",
+                        "secondary": "#0060ac",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#6b6e70"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "base-unit": "4px",
+                        "2xl": "48px",
+                        "max-width-content": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Poppins"],
+                        "headline-lg": ["Poppins"],
+                        "label-sm": ["Inter"],
+                        "code": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .shadow-soft { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased h-screen overflow-hidden flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant flat no shadows">
+<div class="flex items-center gap-md">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface border border-border rounded-lg text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none w-64 transition-all" placeholder="Search catalog..." type="text">
+</div>
+<button class="text-text-secondary hover:bg-surface-container transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container transition-colors p-2 rounded-lg">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A clean, professional headshot of a librarian in a well-lit modern library setting, soft focus background, conveying trust and competence, suitable for a corporate library management system avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ7vvUhvTj3TFf8mdVYOQP9lNMrwvUfUJXMBs5Ln3HW5kW04Hgsv_dbzusTr8GLTKOHxWTLrLinZvpFKTohkdbNxOd2Z1XmAXP4sj7jJaLmPb37oGSHS8OiRs7U88RUSTwA0V-cK2MHETGYszsJM5VoY2FmarVgUAhTS_ipqWy1gTVE7HlfC1yNnwx0LL6C7NyYdzK1lkzmSzTlY7vwI-QDBwTf8A9Pn95RTaJDGhznAZiUYbpBEhw">
+<span class="text-label-md font-label-md hidden md:block">Profile</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface hidden md:flex z-40">
+<div class="flex items-center gap-md mb-xl p-sm">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small, circular avatar image showing a confident library administrator with a subtle smile, against a neutral white background, embodying professional modern librarian vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAnKPG8NZ4fhfvfqflKWDPp_ZyrV0-CcP7QGS6XgkXpWvWt5lDj9Epp-Wg77--a_NCqdmpKBQG-9_mrhkcNEs7pM1pRpV1L2OKGLJBp3psq3qNcRfQqrfmN1yz63lojDEOTuMe0SLL2VjiFhyeJAvizsevFgE_kJy294LvFKz10tF3leGShGNedCK8UL4U-W0OpmX0910rSF39GD9OMmV4QkM0VlWU8hEvniNLUgLGNL1G-Qr7XQzM">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-text-primary">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-3 rounded-[10px] mb-lg hover:bg-primary transition-colors flex items-center justify-center gap-2 shadow-soft hover-lift">
+<span class="material-symbols-outlined" data-icon="add">add</span> Add New Book
+            </button>
+<nav class="flex-1 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span> Book Management
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span> Member Management
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant text-label-md font-label-md translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="handshake" data-weight="fill" style="font-variation-settings: 'FILL' 1;">handshake</span> Borrowings
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="keyboard_return">keyboard_return</span> Returns
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span> Reports
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+                </a>
+</nav>
+<div class="mt-auto pt-md border-t border-border">
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span> Help Center
+                </a>
+<a class="flex items-center gap-md p-3 rounded-lg text-text-secondary hover:text-error hover:bg-error-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span> Logout
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-[260px] p-lg md:p-xl overflow-y-auto bg-background">
+<div class="max-w-[1400px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-xl">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-text-primary">Transactions</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-1">Manage active borrowings and process returns.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-[10px] hover:bg-primary transition-colors flex items-center gap-2 shadow-soft hover-lift">
+<span class="material-symbols-outlined text-sm" data-icon="qr_code_scanner">qr_code_scanner</span>
+                            Process New Borrowing
+                        </button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-border mb-lg">
+<button class="tab-btn active px-6 py-3 text-label-md font-label-md text-primary border-b-2 border-primary transition-colors" data-target="borrowings">Active Borrowings</button>
+<button class="tab-btn px-6 py-3 text-label-md font-label-md text-text-secondary hover:text-primary transition-colors border-b-2 border-transparent hover:border-border" data-target="returns">Recent Returns</button>
+</div>
+<!-- Active Borrowings Tab -->
+<div class="tab-content active" id="borrowings">
+<div class="bg-white rounded-xl shadow-soft border border-border overflow-hidden">
+<div class="p-md border-b border-border bg-surface flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Current Loans</h3>
+<div class="flex gap-2">
+<input class="px-3 py-1.5 border border-border rounded-lg text-body-sm w-64 focus:border-primary outline-none" placeholder="Filter members or books..." type="text">
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-label-sm font-label-sm text-text-secondary border-b border-border uppercase tracking-wider">
+<th class="p-md font-semibold">Member</th>
+<th class="p-md font-semibold">Book Details</th>
+<th class="p-md font-semibold">Borrow Date</th>
+<th class="p-md font-semibold">Due Date</th>
+<th class="p-md font-semibold">Status</th>
+<th class="p-md font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm text-text-primary divide-y divide-border">
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container-low text-primary flex items-center justify-center font-bold">JD</div>
+<div>
+<div class="font-semibold text-text-primary">John Doe</div>
+<div class="text-text-secondary text-xs">MEM-4829</div>
+</div>
+</div>
+</td>
+<td class="p-md">
+<div class="font-medium">The Design of Everyday Things</div>
+<div class="text-text-secondary text-xs">Don Norman • ID: 88392</div>
+</td>
+<td class="p-md text-text-secondary">Oct 12, 2023</td>
+<td class="p-md font-medium">Oct 26, 2023</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-surface-container text-primary">
+                                                Active (7 days left)
+                                            </span>
+</td>
+<td class="p-md text-right">
+<button class="text-primary hover:text-primary-fixed-dim font-label-md text-sm border border-primary px-3 py-1 rounded-lg hover:bg-surface-container transition-colors">Process Return</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors bg-surface group">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container-low text-primary flex items-center justify-center font-bold">AS</div>
+<div>
+<div class="font-semibold text-text-primary">Alice Smith</div>
+<div class="text-text-secondary text-xs">MEM-1093</div>
+</div>
+</div>
+</td>
+<td class="p-md">
+<div class="font-medium">Clean Code</div>
+<div class="text-text-secondary text-xs">Robert C. Martin • ID: 29481</div>
+</td>
+<td class="p-md text-text-secondary">Oct 05, 2023</td>
+<td class="p-md font-medium text-error">Oct 19, 2023</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-error-container text-on-error-container">
+                                                Overdue (2 days)
+                                            </span>
+</td>
+<td class="p-md text-right">
+<button class="text-primary hover:text-primary-fixed-dim font-label-md text-sm border border-primary px-3 py-1 rounded-lg hover:bg-surface-container transition-colors">Process Return</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Recent Returns Tab -->
+<div class="tab-content" id="returns">
+<div class="bg-white rounded-xl shadow-soft border border-border p-xl text-center">
+<span class="material-symbols-outlined text-4xl text-text-secondary mb-md" data-icon="check_circle">check_circle</span>
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-2">No Recent Returns</h3>
+<p class="text-body-md font-body-md text-text-secondary max-w-md mx-auto">Returns processed today will appear here. Switch to the Active Borrowings tab to process a return.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active classes
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active', 'text-primary', 'border-primary');
+                    btn.classList.add('text-text-secondary', 'border-transparent');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // Add active classes to clicked
+                button.classList.add('active', 'text-primary', 'border-primary');
+                button.classList.remove('text-text-secondary', 'border-transparent');
+                
+                const targetId = button.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body></html>

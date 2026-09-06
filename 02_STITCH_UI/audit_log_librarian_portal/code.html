@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Audit Log - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-dim": "#cbdbf5",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-container-low": "#eff4ff",
+                      "tertiary-container": "#6b6e70",
+                      "primary": "#004ac6",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "tertiary": "#525657",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "outline": "#737686",
+                      "background": "#FFFFFF",
+                      "surface-container": "#e5eeff",
+                      "text-secondary": "#475569",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "primary-container": "#2563eb",
+                      "on-secondary-fixed-variant": "#004883",
+                      "surface-container-highest": "#d3e4fe",
+                      "outline-variant": "#c3c6d7",
+                      "on-tertiary-container": "#eff1f3",
+                      "error": "#EF4444",
+                      "on-tertiary": "#ffffff",
+                      "success": "#22C55E",
+                      "surface-bright": "#f8f9ff",
+                      "surface-tint": "#0053db",
+                      "primary-fixed": "#dbe1ff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-container": "#003c70",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-background": "#0b1c30",
+                      "text-primary": "#1E293B",
+                      "secondary": "#0060ac",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#d3e4fe",
+                      "warning": "#F59E0B",
+                      "on-surface-variant": "#434655",
+                      "on-surface": "#0b1c30",
+                      "on-primary-container": "#eeefff",
+                      "inverse-surface": "#213145",
+                      "on-tertiary-fixed": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#00174b",
+                      "border": "#E5E7EB",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed": "#001c39",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "secondary-container": "#64a8fe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "max-width-content": "1280px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "base-unit": "4px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Poppins"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Poppins"
+                      ],
+                      "headline-lg-mobile": [
+                              "Poppins"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "code": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg": [
+                              "Poppins"
+                      ],
+                      "headline-xl": [
+                              "Poppins"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar Component -->
+<nav class="fixed left-0 top-0 h-full w-[260px] flex flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40 hidden md:flex">
+<!-- Header -->
+<div class="mb-lg flex items-center space-x-sm">
+<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Professional headshot of a librarian in a bright, modern library setting. The lighting is soft and corporate, emphasizing trust and competence. Minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCarnrYtddc1TSodDcvyU4i4b4Ojam8xTP1jtg50evFs5lYKQvGl_6SdcldLrJB03Ro7F9sWLlQPrdB8jzP1SLAfSdL61x5pQjZUKnqTn9koCDh-VAJZiitqehEibRXBzbuT5QiKTV5Wg7cq4yyqzTHzp6pOlbfy_QZOxMv76rU-zuyauiIKpYWW_zwAYtxvrcMphvggkDG6l3ccaf6yraGJVQHBIa4blUVn9gx9pCwyXRJ9rFOcSXE">
+<div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto space-y-xs">
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">menu_book</span>
+<span class="text-label-md font-label-md">Book Management</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">group</span>
+<span class="text-label-md font-label-md">Member Management</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">handshake</span>
+<span class="text-label-md font-label-md">Borrowings</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">keyboard_return</span>
+<span class="text-label-md font-label-md">Returns</span>
+</a>
+<!-- ACTIVE TAB: Intent mapped to Reports/Audit -->
+<a class="flex items-center space-x-sm px-sm py-xs text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant rounded-lg translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+<!-- CTA & Footer -->
+<div class="mt-lg space-y-md border-t border-border pt-md">
+<button class="w-full py-sm bg-primary-container text-on-primary rounded-lg text-label-md font-label-md shadow-sm hover:shadow-md transition-shadow">Add New Book</button>
+<div class="space-y-xs">
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">help</span>
+<span class="text-label-md font-label-md">Help Center</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-xs rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="regular">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[260px] flex flex-col h-full bg-background overflow-hidden relative">
+<!-- TopNavBar Component (Mobile view anchor, although mostly hidden on desktop per rules, keeping it for structural intent if viewed on smaller screens not fully hidden by CSS, but instructions say hide bottom nav on web, use full cluster in top app bar. Re-interpreting slightly to provide a standard top bar for the main canvas area as is common in admin layouts.) -->
+<header class="w-full z-30 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant shrink-0">
+<div class="flex items-center space-x-md">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed md:hidden">LibrAspire</h1>
+<div class="hidden md:flex items-center bg-surface-container-low rounded-lg px-sm py-[6px] border border-border focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all w-64">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-full py-0 px-2 text-text-primary placeholder:text-text-secondary" placeholder="Search logs..." type="text">
+</div>
+</div>
+<div class="flex items-center space-x-md">
+<button class="text-text-secondary hover:text-primary transition-colors relative hover:bg-surface-container p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center space-x-2 border-l border-border pl-md cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Small circular avatar of an admin user in a bright blue corporate style. Minimalist white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOzLb4_XhzimEjA8cm6Hrx7ujfHsu5n2CwfDyG2-dz63HA7wDStjvdf5_MNNHqvKigPlZOeLe4T_2yMvBV2w6yzFL3pLdiaOWhJjUaH9lEr-CojTQYUIaOwJoqIBzJruQuT7lYMa5SGegztsdM7CDlKuR-E266SUS9BwADRwEfN-rD2KLIyLVvAU8b2nHJCrsEoeKjMMt71Vg4BgcLBfJHbHDFSI7f3Zzae06-WZ0PzJE-zcdeuHmU">
+<span class="text-label-md font-label-md text-text-primary hidden sm:block">Profile</span>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="flex-1 overflow-y-auto p-md md:p-lg lg:p-margin-desktop">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-lg gap-4">
+<div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary">System Audit Log</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-1">Comprehensive record of all administrative and system activities.</p>
+</div>
+<div class="flex items-center space-x-sm">
+<button class="flex items-center space-x-xs px-sm py-2 border border-border rounded-lg text-label-md font-label-md text-text-primary hover:bg-surface-container transition-colors bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export CSV</span>
+</button>
+<button class="flex items-center space-x-xs px-sm py-2 bg-primary-container text-on-primary rounded-lg text-label-md font-label-md hover:bg-primary-container/90 transition-colors shadow-[0_4px_12px_rgba(37,99,235,0.2)]">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Advanced Filters</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Filter Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+<!-- Date Range Filter Card -->
+<div class="bg-surface-container-lowest rounded-[12px] p-md border border-border shadow-[0_8px_20px_rgba(0,0,0,.04)]">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Date Range</label>
+<div class="flex items-center space-x-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-text-secondary text-[16px]">calendar_today</span>
+<input class="w-full pl-8 pr-2 py-1.5 border border-border rounded-lg text-body-sm font-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-surface" type="text" value="Oct 1, 2023">
+</div>
+<span class="text-text-secondary text-body-sm font-body-sm">to</span>
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-text-secondary text-[16px]">calendar_today</span>
+<input class="w-full pl-8 pr-2 py-1.5 border border-border rounded-lg text-body-sm font-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-surface" type="text" value="Oct 24, 2023">
+</div>
+</div>
+</div>
+<!-- User Role Filter Card -->
+<div class="bg-surface-container-lowest rounded-[12px] p-md border border-border shadow-[0_8px_20px_rgba(0,0,0,.04)]">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">User / Role</label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-1.5 appearance-none border border-border rounded-lg text-body-sm font-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-surface">
+<option>All Roles</option>
+<option>System Admin</option>
+<option>Librarian</option>
+<option>System Automated</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Action Type Filter Card -->
+<div class="bg-surface-container-lowest rounded-[12px] p-md border border-border shadow-[0_8px_20px_rgba(0,0,0,.04)]">
+<label class="block text-label-md font-label-md text-text-primary mb-xs">Action Type</label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-1.5 appearance-none border border-border rounded-lg text-body-sm font-body-sm text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-surface">
+<option>All Actions</option>
+<option>LOGIN / LOGOUT</option>
+<option>CREATE / UPDATE_BOOK</option>
+<option>DELETE_BOOK</option>
+<option>UPDATE_MEMBER</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Data Table Container (High Information Density) -->
+<div class="bg-surface-container-lowest rounded-[12px] border border-border shadow-[0_8px_20px_rgba(0,0,0,.04)] overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-label-md font-label-md text-text-secondary border-b border-border">
+<th class="py-3 px-md font-semibold w-48">Timestamp</th>
+<th class="py-3 px-md font-semibold">User</th>
+<th class="py-3 px-md font-semibold">Action Type</th>
+<th class="py-3 px-md font-semibold">Target Object</th>
+<th class="py-3 px-md font-semibold">Details</th>
+<th class="py-3 px-md font-semibold w-32">Status</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm text-text-primary divide-y divide-border">
+<!-- Row 1 -->
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-3 px-md font-code text-text-secondary">2023-10-24 14:32:01</td>
+<td class="py-3 px-md">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-bold">AL</div>
+<span>Admin (sys_01)</span>
+</div>
+</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center space-x-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">edit_document</span>
+<span>UPDATE_MEMBER</span>
+</span>
+</td>
+<td class="py-3 px-md font-code">usr_99842</td>
+<td class="py-3 px-md text-text-secondary truncate max-w-xs">Updated subscription status to Active</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success/10 text-success text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> Success
+                                    </span>
+</td>
+</tr>
+<!-- Row 2 (Zebra Stripe via bg-surface) -->
+<tr class="bg-surface hover:bg-surface/80 transition-colors">
+<td class="py-3 px-md font-code text-text-secondary">2023-10-24 14:15:22</td>
+<td class="py-3 px-md">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[10px] font-bold">SY</div>
+<span>System Auto</span>
+</div>
+</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center space-x-1 text-warning">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>BATCH_OVERDUE</span>
+</span>
+</td>
+<td class="py-3 px-md font-code">sys_job_44</td>
+<td class="py-3 px-md text-text-secondary truncate max-w-xs">Flagged 12 items as overdue</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success/10 text-success text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> Success
+                                    </span>
+</td>
+</tr>
+<!-- Row 3 - Error -->
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-3 px-md font-code text-text-secondary">2023-10-24 13:42:10</td>
+<td class="py-3 px-md">
+<div class="flex items-center space-x-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Tiny avatar of a librarian user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdteJNrzVyLH1x4odFu_1v0KBOBOHYgw_MPgm5bY8JzINyNMa9Xnmy1ivohtS2X0rLATSy4A9_YudvqYHPfsPfasLla_3FQYIKNk7RPLu8X9WTwmiZzDAKnmtlD4_3PSeHRryBIdR04XJRcMqtX2GhqS5Iz5oy3tOCBwFweY4Ep5n1hzvGVEco_XH7xdceLztehz0v4LX6Zt53ZFlwhqecK5ptIUKZDK63v2iJZ0oKea92c1hg9Q-B">
+<span>J. Doe (lib_04)</span>
+</div>
+</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center space-x-1 text-error">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>DELETE_BOOK</span>
+</span>
+</td>
+<td class="py-3 px-md font-code">bk_isbn_9332</td>
+<td class="py-3 px-md text-text-secondary truncate max-w-xs">Failed constraint: Active loans exist</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error/10 text-error text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1">cancel</span> Failed
+                                    </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface hover:bg-surface/80 transition-colors">
+<td class="py-3 px-md font-code text-text-secondary">2023-10-24 11:05:00</td>
+<td class="py-3 px-md">
+<div class="flex items-center space-x-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Tiny avatar of a librarian user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzkAdiBxoPxkDnGHY7P2njiXZcUnIPjP97SbCz6XmVrOvKMEjGPAOT_QX1rbkc9VEWOM7q5vKho-hfvk_6Dw-UYhocaObFdVOnBEQJfRCdO5W2fY2SeNjrrdDFeiFchc5kb-x53OSMHrTPLm28bJh7XmCq3ywlJJl7UIVho1oDXEL_qnuoBypPrSZSH6e5-i6shm8oVvgkkeMhLX1aJqAjecIZylNny3sx-iRMXBfGFJ36OTcCd9HQ">
+<span>J. Doe (lib_04)</span>
+</div>
+</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center space-x-1 text-text-secondary">
+<span class="material-symbols-outlined text-[16px]">login</span>
+<span>LOGIN</span>
+</span>
+</td>
+<td class="py-3 px-md font-code">session_22a</td>
+<td class="py-3 px-md text-text-secondary truncate max-w-xs">IP: 192.168.1.45</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success/10 text-success text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> Success
+                                    </span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-3 px-md font-code text-text-secondary">2023-10-24 09:12:33</td>
+<td class="py-3 px-md">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-bold">AL</div>
+<span>Admin (sys_01)</span>
+</div>
+</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center space-x-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">library_add</span>
+<span>CREATE_BOOK</span>
+</span>
+</td>
+<td class="py-3 px-md font-code">bk_isbn_8841</td>
+<td class="py-3 px-md text-text-secondary truncate max-w-xs">Added "Modern Software Engineering"</td>
+<td class="py-3 px-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success/10 text-success text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> Success
+                                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-lowest px-md py-3 border-t border-border flex items-center justify-between">
+<span class="text-body-sm font-body-sm text-text-secondary">Showing 1 to 5 of 12,453 entries</span>
+<div class="flex items-center space-x-2">
+<button class="p-1 rounded hover:bg-surface-container text-text-secondary transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-7 h-7 rounded bg-primary-container text-on-primary text-label-sm font-label-sm flex items-center justify-center">1</button>
+<button class="w-7 h-7 rounded hover:bg-surface-container text-text-primary text-label-sm font-label-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-7 h-7 rounded hover:bg-surface-container text-text-primary text-label-sm font-label-sm flex items-center justify-center transition-colors">3</button>
+<span class="text-text-secondary">...</span>
+<button class="p-1 rounded hover:bg-surface-container text-text-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

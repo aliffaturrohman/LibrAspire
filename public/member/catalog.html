@@ -1,0 +1,533 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Book Catalog - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error-container": "#ffdad6",
+                      "success": "#22C55E",
+                      "tertiary-container": "#6b6e70",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "warning": "#F59E0B",
+                      "error": "#EF4444",
+                      "tertiary": "#525657",
+                      "secondary-container": "#64a8fe",
+                      "background": "#FFFFFF",
+                      "outline": "#737686",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "text-primary": "#1E293B",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#00174b",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-primary-container": "#eeefff",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "text-secondary": "#475569",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#003c70",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "base-unit": "4px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+<script src="/js/auth.js"></script>
+<script>
+  const auth = guardRoute('MEMBER');
+</script>
+</head>
+<body class="bg-background text-text-primary antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center gap-md">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative no-print">
+  <button id="notificationBell" onclick="toggleNotifications()" class="text-text-secondary hover:text-primary flex items-center justify-center p-xs rounded-full hover:bg-surface-container relative">
+    <span class="material-symbols-outlined">notifications</span>
+    <span id="notificationBadge" class="hidden absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-error text-on-error rounded-full text-[8px] font-bold flex items-center justify-center">0</span>
+  </button>
+  <!-- Dropdown -->
+  <div id="notificationDropdown" class="hidden absolute right-0 mt-xs w-80 bg-background border border-border rounded-xl soft-shadow overflow-hidden z-[110] flex flex-col max-h-96">
+    <div class="bg-surface p-sm border-b border-border flex justify-between items-center">
+      <span class="text-label-md font-bold text-text-primary">Notifications</span>
+      <button onclick="markAllNotificationsRead()" class="text-[11px] text-primary hover:underline font-semibold">Mark all read</button>
+    </div>
+    <div id="notificationItems" class="overflow-y-auto divide-y divide-border text-body-sm flex-1">
+      <!-- Dynamic items -->
+    </div>
+  </div>
+</div>
+<a href="/member/profile.html" class="text-text-secondary hover:text-primary flex items-center gap-xs font-bold text-label-md mr-md">
+  <span class="material-symbols-outlined">account_circle</span> My Profile
+</a>
+<button onclick="logout()" class="text-text-secondary hover:text-error flex items-center gap-xs font-bold text-label-md">
+  <span class="material-symbols-outlined">logout</span> Log Out
+</button>
+</div>
+</header>
+
+<div class="flex flex-1 pt-16">
+  <!-- SideNavBar -->
+  <nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border bg-surface z-40">
+    <div class="mb-lg px-sm">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[40px] text-primary">account_circle</span>
+        <div>
+          <h2 class="text-label-md font-label-md font-bold text-text-primary">Member Portal</h2>
+          <p class="text-label-sm font-label-sm text-text-secondary" data-user-name>Loading...</p>
+        </div>
+      </div>
+    </div>
+    <ul class="flex-1 space-y-sm">
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/member/dashboard.html">
+          <span class="material-symbols-outlined">grid_view</span>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-surface-container-high text-label-md font-label-md translate-x-1" href="/member/catalog.html">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_books</span>
+          <span>Catalog</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/member/history.html">
+          <span class="material-symbols-outlined">history</span>
+          <span>Borrow History</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/member/profile.html">
+          <span class="material-symbols-outlined">person</span>
+          <span>Profile</span>
+        </a>
+      </li>
+    </ul>
+    <ul class="pt-md border-t border-border mt-auto space-y-xs">
+      <li>
+        <button onclick="logout()" class="w-full flex items-center gap-md px-md py-sm rounded-lg text-error hover:bg-error-container transition-all text-label-md font-label-md text-left">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Logout</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop bg-background overflow-y-auto">
+    <div class="max-w-max-width-content mx-auto space-y-xl">
+      <!-- Search & Title -->
+      <div>
+        <h1 class="text-headline-lg font-headline-lg text-text-primary mb-md">Book Catalog</h1>
+        <div class="flex flex-col md:flex-row gap-md items-start md:items-center justify-between">
+          <!-- Search input -->
+          <div class="relative w-full md:max-w-md">
+            <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-secondary p-sm">search</span>
+            <input id="searchInput" oninput="loadCatalog()" class="w-full pl-[48px] pr-md py-sm rounded-lg border border-border bg-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-md font-body-md transition-all" placeholder="Search books, authors, or ISBN..." type="text">
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Catalog Grid -->
+      <div class="flex flex-col lg:flex-row gap-gutter items-start">
+        <!-- Sidebar Filters -->
+        <aside class="w-full lg:w-[240px] flex-shrink-0 space-y-lg">
+          <div class="bg-surface rounded-xl p-md border border-border soft-shadow">
+            <h3 class="text-headline-sm font-bold text-text-primary border-b border-border pb-sm mb-sm">Filter By</h3>
+            <!-- Category Filter -->
+            <div class="mb-md">
+              <h4 class="text-label-md font-bold text-text-primary mb-xs">Category</h4>
+              <div id="categoryFilterContainer" class="space-y-xs">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Catalog Grid -->
+        <div class="flex-1">
+          <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+            <!-- Dynamic Book Cards -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal: Catalog Book Details -->
+<div id="detailsModal" class="hidden fixed inset-0 z-[120] flex items-center justify-center p-md bg-on-surface/40 backdrop-blur-sm">
+  <div class="bg-background max-w-lg w-full rounded-2xl border border-border soft-shadow relative overflow-hidden flex flex-col max-h-[85vh]">
+    <div class="absolute top-0 left-0 w-full h-1.5 bg-primary"></div>
+    <div class="p-lg border-b border-border flex justify-between items-center">
+      <h3 class="text-headline-sm font-headline-sm text-text-primary font-bold">Book Details</h3>
+      <button onclick="closeDetailsModal()" class="text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="p-lg overflow-y-auto space-y-md flex-1 text-body-sm">
+      <div class="flex gap-md">
+        <div id="detailCoverContainer" class="w-24 h-36 bg-surface-container flex items-center justify-center rounded shadow-inner flex-shrink-0 overflow-hidden">
+          <span class="material-symbols-outlined text-[48px] text-primary/40">book</span>
+        </div>
+        <div class="flex-1 space-y-xs min-w-0">
+          <h4 id="detailTitle" class="text-headline-sm font-bold text-text-primary leading-tight">Book Title</h4>
+          <p id="detailAuthor" class="text-body-md text-text-secondary font-medium">Author Name</p>
+          <div class="pt-sm"><span id="detailStatus" class="px-2 py-0.5 rounded-full text-label-sm font-semibold">Status</span></div>
+        </div>
+      </div>
+
+      <div class="border-t border-border pt-md grid grid-cols-2 gap-sm">
+        <div><span class="text-text-secondary text-[11px] uppercase tracking-wider block">ISBN</span> <div id="detailIsbn" class="font-medium text-text-primary font-code">978-xxxxxxxxxx</div></div>
+        <div><span class="text-text-secondary text-[11px] uppercase tracking-wider block">Publisher</span> <div id="detailPublisher" class="font-medium text-text-primary">Publisher Co.</div></div>
+        <div><span class="text-text-secondary text-[11px] uppercase tracking-wider block">Publication Year</span> <div id="detailYear" class="font-medium text-text-primary">2026</div></div>
+        <div><span class="text-text-secondary text-[11px] uppercase tracking-wider block">Shelf Directory</span> <div id="detailShelf" class="font-medium text-text-primary">A1 (Computer)</div></div>
+        <div><span class="text-text-secondary text-[11px] uppercase tracking-wider block">Total Copies</span> <div id="detailStockTotal" class="font-medium text-text-primary">0</div></div>
+        <div><span class="text-text-secondary text-[11px] uppercase tracking-wider block">Available Copies</span> <div id="detailStockAvailable" class="font-medium text-text-primary">0</div></div>
+      </div>
+
+      <div class="border-t border-border pt-md">
+        <span class="text-text-secondary text-[11px] uppercase tracking-wider block mb-xs">About Book / Description</span>
+        <p id="detailDescription" class="text-text-secondary leading-relaxed">No description available.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selectedCategories = [];
+
+  // Load categories for filters
+  async function loadFilters() {
+    try {
+      const res = await fetch('/api/v1/categories', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        const container = document.getElementById('categoryFilterContainer');
+        container.innerHTML = '';
+        data.data.forEach(cat => {
+          container.innerHTML += `
+            <label class="flex items-center gap-sm cursor-pointer py-xs">
+              <input type="checkbox" value="${cat.id}" onchange="toggleCategoryFilter(this)" class="rounded border-border text-primary focus:ring-primary">
+              <span class="text-body-sm text-text-secondary">${cat.name}</span>
+            </label>
+          `;
+        });
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function toggleCategoryFilter(cb) {
+    const val = parseInt(cb.value);
+    if (cb.checked) {
+      selectedCategories.push(val);
+    } else {
+      selectedCategories = selectedCategories.filter(id => id !== val);
+    }
+    loadCatalog();
+  }
+
+  // Load books catalog
+  async function loadCatalog() {
+    try {
+      const queryStr = document.getElementById('searchInput').value;
+      const res = await fetch('/api/v1/books', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        let books = data.data;
+
+        // Apply text search
+        if (queryStr) {
+          const q = queryStr.toLowerCase();
+          books = books.filter(b => 
+            b.title.toLowerCase().includes(q) || 
+            b.authorName.toLowerCase().includes(q) || 
+            (b.isbn && b.isbn.toLowerCase().includes(q))
+          );
+        }
+
+        // Apply category filters
+        if (selectedCategories.length > 0) {
+          books = books.filter(b => selectedCategories.includes(b.categoryId));
+        }
+
+        renderCatalog(books);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function renderCatalog(list) {
+    const grid = document.getElementById('catalogGrid');
+    grid.innerHTML = '';
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="col-span-full p-lg text-center text-text-secondary italic">No books match your criteria</div>';
+      return;
+    }
+
+    list.forEach(book => {
+      const isAvailable = book.status === 'AVAILABLE' && book.stockAvailable > 0;
+      const badgeClass = isAvailable ? 'bg-success/10 text-success border border-success/20' : 'bg-error/10 text-error border border-error/20';
+      const badgeText = isAvailable ? 'Available' : 'Unavailable';
+
+      const coverHtml = book.coverImage 
+        ? `<img src="${book.coverImage}" class="h-full w-full object-cover" alt="${book.title} Cover">`
+        : `<span class="material-symbols-outlined text-[64px] text-primary/30">book</span>`;
+
+      grid.innerHTML += `
+        <div class="bg-background rounded-xl border border-border soft-shadow hover:shadow-md flex flex-col overflow-hidden transition-all duration-200">
+          <div class="h-[200px] w-full bg-surface-container flex items-center justify-center relative overflow-hidden">
+            ${coverHtml}
+            <div class="absolute top-sm right-sm px-2 py-0.5 rounded-full text-label-sm font-semibold ${badgeClass}">${badgeText}</div>
+          </div>
+          <div class="p-md flex flex-col flex-1">
+            <p class="text-label-sm text-text-secondary uppercase tracking-wider font-semibold mb-xs text-[10px]">${book.categoryName}</p>
+            <h3 class="text-headline-sm font-bold text-text-primary leading-tight mb-xs line-clamp-2">${book.title}</h3>
+            <p class="text-body-sm text-text-secondary mb-md">${book.authorName}</p>
+            <div class="mt-auto flex gap-sm pt-sm border-t border-border/50">
+              <button onclick="viewBookDetails(${book.id})" class="w-full bg-surface hover:bg-surface-container text-text-primary text-label-md font-label-md py-sm rounded-lg border border-border transition-colors font-semibold">View Detail</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  async function viewBookDetails(id) {
+    try {
+      const res = await fetch(`/api/v1/books/${id}`, {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        const b = data.data;
+        document.getElementById('detailTitle').textContent = b.title;
+        document.getElementById('detailAuthor').textContent = b.authorName;
+        document.getElementById('detailIsbn').textContent = b.isbn || '-';
+        document.getElementById('detailPublisher').textContent = b.publisherName;
+        document.getElementById('detailYear').textContent = b.publishYear || '-';
+        document.getElementById('detailShelf').textContent = `${b.shelfCode} (${b.shelfName})`;
+        document.getElementById('detailStockTotal').textContent = b.stockTotal;
+        document.getElementById('detailStockAvailable').textContent = b.stockAvailable;
+        document.getElementById('detailDescription').textContent = b.description || 'No description available.';
+
+        const isAvailable = b.status === 'AVAILABLE' && b.stockAvailable > 0;
+        const statusEl = document.getElementById('detailStatus');
+        statusEl.textContent = isAvailable ? 'Available' : 'Unavailable';
+        statusEl.className = isAvailable 
+          ? 'px-2 py-0.5 rounded-full text-label-sm font-semibold bg-success/10 text-success border border-success/20'
+          : 'px-2 py-0.5 rounded-full text-label-sm font-semibold bg-error/10 text-error border border-error/20';
+
+        const coverContainer = document.getElementById('detailCoverContainer');
+        if (b.coverImage) {
+          coverContainer.innerHTML = `<img src="${b.coverImage}" class="w-full h-full object-cover" alt="${b.title} Cover">`;
+        } else {
+          coverContainer.innerHTML = `<span class="material-symbols-outlined text-[48px] text-primary/40">book</span>`;
+        }
+ 
+        document.getElementById('detailsModal').classList.remove('hidden');
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function closeDetailsModal() {
+    document.getElementById('detailsModal').classList.add('hidden');
+  }
+
+  // Toggle notifications dropdown
+  function toggleNotifications() {
+    const dropdown = document.getElementById('notificationDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+
+  // Load notifications from API
+  async function loadNotifications() {
+    try {
+      const res = await fetch('/api/v1/notifications', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        renderNotifications(data.data);
+      }
+    } catch (e) {
+      console.error('Failed to load notifications:', e);
+    }
+  }
+
+  function renderNotifications(items) {
+    const list = document.getElementById('notificationItems');
+    const badge = document.getElementById('notificationBadge');
+    list.innerHTML = '';
+
+    const unreadCount = items.filter(i => !i.isRead).length;
+    if (unreadCount > 0) {
+      badge.textContent = unreadCount;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+
+    if (items.length === 0) {
+      list.innerHTML = '<div class="p-md text-center text-text-secondary italic">No notifications</div>';
+      return;
+    }
+
+    items.forEach(item => {
+      const readClass = item.isRead ? 'opacity-60' : 'bg-surface-container-low font-medium';
+      let iconColor = 'text-primary';
+      if (item.type === 'SUCCESS') iconColor = 'text-success';
+      if (item.type === 'WARNING') iconColor = 'text-warning';
+      if (item.type === 'ERROR') iconColor = 'text-error';
+
+      list.innerHTML += `
+        <div onclick="readNotification(${item.id})" class="p-sm flex gap-sm cursor-pointer hover:bg-surface transition-colors ${readClass}">
+          <span class="material-symbols-outlined ${iconColor} flex-shrink-0">info</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-[12px] font-semibold text-text-primary truncate">${item.title}</div>
+            <div class="text-[11px] text-text-secondary leading-snug mt-base-unit">${item.message}</div>
+            <div class="text-[9px] text-outline mt-xs">${new Date(item.createdAt).toLocaleString()}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  async function readNotification(id) {
+    try {
+      await fetch(`/api/v1/notifications/${id}/read`, {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      loadNotifications();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  async function markAllNotificationsRead() {
+    try {
+      await fetch('/api/v1/notifications/read-all', {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      loadNotifications();
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  // Close notifications dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('notificationDropdown');
+    const bell = document.getElementById('notificationBell');
+    if (dropdown && bell && !dropdown.contains(e.target) && !bell.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+
+  // Init
+  loadFilters();
+  loadCatalog();
+  loadNotifications();
+</script>
+</body></html>

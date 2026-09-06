@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Book Details - Member Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "tertiary-container": "#6b6e70",
+                      "success": "#22C55E",
+                      "error": "#EF4444",
+                      "on-error": "#ffffff",
+                      "primary-container": "#2563eb",
+                      "outline-variant": "#c3c6d7",
+                      "surface": "#F8FAFC",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "inverse-surface": "#213145",
+                      "on-secondary-fixed": "#001c39",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container-low": "#eff4ff",
+                      "outline": "#737686",
+                      "surface-tint": "#0053db",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "primary": "#004ac6",
+                      "on-secondary-fixed-variant": "#004883",
+                      "on-secondary-container": "#003c70",
+                      "background": "#FFFFFF",
+                      "on-primary-fixed": "#00174b",
+                      "on-tertiary-container": "#eff1f3",
+                      "warning": "#F59E0B",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container": "#e5eeff",
+                      "on-surface": "#0b1c30",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "secondary": "#0060ac",
+                      "surface-bright": "#f8f9ff",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#eeefff",
+                      "on-surface-variant": "#434655",
+                      "tertiary": "#525657",
+                      "text-primary": "#1E293B",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-background": "#0b1c30",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "text-secondary": "#475569",
+                      "secondary-container": "#64a8fe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px",
+                      "base-unit": "4px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "2xl": "48px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Poppins"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Poppins"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Poppins"
+                      ],
+                      "headline-sm": [
+                              "Poppins"
+                      ],
+                      "code": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Poppins"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .soft-shadow-hover:hover { box-shadow: 0 12px 24px rgba(0,0,0,.12); transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-background text-text-primary antialiased font-body-md flex overflow-x-hidden min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant flat no shadows">
+<div class="flex items-center gap-4">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-border rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-sm font-body-sm transition-all" placeholder="Search catalog..." type="text">
+</div>
+<button class="text-text-secondary dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<div class="flex items-center gap-3 cursor-pointer group">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover border border-border group-hover:border-primary transition-colors" data-alt="A small circular avatar image of a smiling person, warmly lit, professional yet approachable, set against a light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvgDgB9mT8V7Ook4cHzpydG3zFBQFpD4RHoRNLPOkZL98OMX5W75IFPos4XhYcL6Q9w7fnRVnj-14NIlCuUk7aHfT8ZBi7EgbujM0-I31vRewYdS3-buiLxg4vun869AaLgfT1STOO0OIzh2A6HnaVJ9icqSxLuvXEQ2dbScYfFU-XW1ESxpdGnX7IfLZQBdcbNIvK97EMcPvJ6wLYC0JdfBxl8rrKEKImOcd7qsp5ObdKkX0y39s2">
+<span class="text-label-md font-label-md text-text-secondary hidden md:block">Profile</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Member) -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40">
+<div class="mb-8 px-4 flex items-center gap-4">
+<img alt="Member profile picture" class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="A professional headshot of a library member, clean and bright lighting, soft modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOPSPzB_3N7EUuXafw87LOMHdREKNlxcAFahrEbjAwQ9VUdhoLTniKWe5OkX6TwZs0oB-Ee9gljh2RYkLtexr8b7tVSGxmT4p7h4Jkvh0YKWI56uITPTUYsy-fPEdjzueSTFw0Cs9Tc1o11ycQRvSTYPXhwILon43lFJbDKbvfSkysYQ-kE9wAUjHT73ULkUZSZcCNzOOzKmGUcEAZgXg1t6TWAMpVfFA6KP8hh_KIsLrgW1a5MlKu">
+<div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed leading-tight">Member Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">Welcome back, Alex</p>
+</div>
+</div>
+<ul class="flex-1 space-y-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="grid_view" style="font-variation-settings: 'FILL' 0;">grid_view</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant rounded-lg transition-all translate-x-1 group shadow-sm" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="library_books" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span class="text-label-md font-label-md">Catalog</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="history" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="text-label-md font-label-md">Borrow History</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="person" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto border-t border-border dark:border-outline-variant pt-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="contact_support" style="font-variation-settings: 'FILL' 0;">contact_support</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="logout" style="font-variation-settings: 'FILL' 0;">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 md:ml-[260px] p-margin-mobile md:p-margin-desktop w-full max-w-max-width-content mx-auto overflow-y-auto">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 text-label-sm font-label-sm text-text-secondary mb-6">
+<a class="hover:text-primary transition-colors" href="#">Catalog</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Design &amp; Architecture</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-text-primary font-semibold">The Design of Everyday Things</span>
+</nav>
+<!-- Book Detail Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Cover & Quick Actions -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl soft-shadow p-4 aspect-[2/3] flex items-center justify-center relative overflow-hidden group">
+<img alt="Book Cover: The Design of Everyday Things" class="w-full h-full object-cover rounded-lg transition-transform duration-500 group-hover:scale-105" data-alt="A highly detailed, professional product shot of the book cover 'The Design of Everyday Things' by Don Norman. The book is angled slightly, featuring a minimalist yellow and black cover design, resting on a clean white surface with soft, diffused lighting creating a subtle shadow, embodying a modern, intellectual aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD8s2dAgZrCMzX7hZRBNSNopfyxeOaTQFkgviDFNZfNHj_7KSn5Wp5ApsIbP0rDe7Kf1S11re6b2No11Sq0EMzrQ46owwEF9iZsDSuxOYP31k66_038gAdUkr2N-zni3eey8wozMwx3wptD2aAcEQx1kHYPHa3SrQtNOqIQKYnc-llWOANvTAFu5-oI8I0U6FDxEvbyUIOl_sQlVl30OrdNueNB6ALADxtyzN1CTo44UrGynvYYxM0">
+<div class="absolute top-4 right-4 bg-[#22C55E]/10 text-success px-3 py-1 rounded-full text-label-sm font-label-sm border border-success/20 shadow-sm backdrop-blur-sm">
+                        Available
+                    </div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl soft-shadow p-6 flex flex-col gap-4">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2 soft-shadow-hover">
+<span class="material-symbols-outlined" data-icon="book" style="font-variation-settings: 'FILL' 1;">book</span>
+                        Borrow Now
+                    </button>
+<button class="w-full bg-surface text-text-primary border border-border py-3 rounded-lg text-label-md font-label-md hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 0;">favorite</span>
+                        Add to Wishlist
+                    </button>
+</div>
+</div>
+<!-- Right Column: Details & Synopsis -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Core Info -->
+<div class="bg-surface-container-lowest rounded-xl soft-shadow p-8 flex flex-col gap-6">
+<div>
+<h1 class="text-headline-xl font-headline-xl text-text-primary mb-2">The Design of Everyday Things</h1>
+<p class="text-headline-sm font-headline-sm text-text-secondary mb-4">by Don Norman</p>
+<div class="flex flex-wrap gap-4 items-center mt-4">
+<span class="bg-surface-dim text-on-surface px-3 py-1 rounded-md text-label-sm font-label-sm border border-border">Design</span>
+<span class="bg-surface-dim text-on-surface px-3 py-1 rounded-md text-label-sm font-label-sm border border-border">Psychology</span>
+<span class="bg-surface-dim text-on-surface px-3 py-1 rounded-md text-label-sm font-label-sm border border-border">Non-Fiction</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-6 border-y border-border">
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary mb-1">Publisher</p>
+<p class="text-body-sm font-body-sm text-text-primary font-medium">Basic Books</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary mb-1">ISBN</p>
+<p class="text-code font-code text-text-primary">978-0465050659</p>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary mb-1">Shelf Location</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<p class="text-body-sm font-body-sm font-medium">A1 - Design</p>
+</div>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-text-secondary mb-1">Stock</p>
+<p class="text-body-sm font-body-sm text-text-primary font-medium"><span class="text-success">5</span> / 5 Available</p>
+</div>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-text-primary mb-4">Synopsis</h3>
+<p class="text-body-md font-body-md text-text-secondary leading-relaxed">
+                            Even the smartest among us can feel inept as we fail to figure out which light switch or oven burner to turn on, or whether to push, pull, or slide a door. The fault, argues this ingenious-even liberating-book, lies not in ourselves, but in product design that ignores the needs of users and the principles of cognitive psychology.
+                            <br><br>
+                            The problems range from ambiguous and hidden controls to arbitrary relationships between controls and functions, coupled with a lack of feedback or other assistance and unreasonable demands on memorization. The Design of Everyday Things shows that good, usable design is possible. The rules are simple: make things visible, exploit natural relationships that couple function and control, and make intelligent use of constraints.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 bg-surface dark:bg-on-surface border-t border-border dark:border-outline-variant flat no shadows">
+<a class="flex flex-col items-center gap-1 p-2 text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="library_books" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span class="text-[10px] font-label-sm">Catalog</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px] font-label-sm">History</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

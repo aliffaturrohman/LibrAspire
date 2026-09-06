@@ -1,0 +1,674 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Add New Book - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#F8FAFC",
+                        "surface-container-low": "#eff4ff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "outline": "#737686",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary": "#004ac6",
+                        "tertiary-fixed": "#e0e3e5",
+                        "text-secondary": "#475569",
+                        "error": "#EF4444",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0b1c30",
+                        "surface-tint": "#0053db",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-tertiary-container": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "warning": "#F59E0B",
+                        "background": "#FFFFFF",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary-container": "#003c70",
+                        "on-secondary-fixed-variant": "#004883",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "success": "#22C55E",
+                        "surface-bright": "#f8f9ff",
+                        "primary-container": "#2563eb",
+                        "on-surface-variant": "#434655",
+                        "secondary-container": "#64a8fe",
+                        "on-primary-fixed": "#00174b",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary": "#525657",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001c39",
+                        "on-secondary": "#ffffff",
+                        "border": "#E5E7EB",
+                        "tertiary-container": "#6b6e70",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#0060ac",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "text-primary": "#1E293B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "max-width-content": "1280px",
+                        "base-unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Poppins"],
+                        "headline-sm": ["Poppins"],
+                        "code": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .input-glow:focus { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); border-color: #2563EB; outline: none; }
+    </style>
+<script src="/js/auth.js"></script>
+<script>
+  // Route Guard
+  const auth = guardRoute('LIBRARIAN');
+</script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center gap-md">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyX4tolLFpsKXzrsukV1BNCzi74EZwJXKkCMyNntfZLRyn8febk7oJ872ITH4o92Hb8Lu2I97NoaheLqn5vUJXSleri3zSnEAQ7xRL1R1LAZzZGTOm-JjEXhHHl8BjxgXuOVExDZI7cIO_PzzRlN7DEfXAK7r1M-j21JlBVAYyfjbQJTFR5UPoHDtUvEqKxyaTonX2tZJa10Befg__MqOKsUAQbUITfjoEVlpPek_lSrC4tjrSs8UC">
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border bg-surface">
+<div class="mb-lg pb-md border-b border-border">
+<div class="flex items-center gap-sm mb-xs">
+<img alt="Librarian profile picture" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOwUrUQ2LutiAzN_x6F_TOl55jyCW7Ws4Tb36gz-jHT2mYvSccxdWzZZItVRvMkpOI3yt5--Ph4vY-k_TyZYXGTTV7jSC-kbK9MCyVVaA_fTXcxFG3dwpvzKTr6Hdjw3KHsaW3mupnP9-3I8hhqd9fJ1jXULkFxWsssHEK5dm3Fn3N3WWlyMg9pcMOzlYD_Zgpyhe-vSJh6T-0Sor1OjQeoysVdK2wNVkcm2Y9xH3HgDdobPlnseD_">
+<div>
+<h2 class="text-label-md font-label-md font-bold text-text-primary" data-user-name>Librarian</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-sm overflow-y-auto">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-surface-container-high" href="/admin/books.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-label-md font-label-md">Book Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/categories-shelves.html">
+<span class="material-symbols-outlined">shelves</span>
+<span class="text-label-md font-label-md">Categories &amp; Shelves</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/authors-publishers.html">
+<span class="material-symbols-outlined">face</span>
+<span class="text-label-md font-label-md">Authors &amp; Publishers</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/members.html">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Member Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/transactions.html">
+<span class="material-symbols-outlined">handshake</span>
+<span class="text-label-md font-label-md">Transactions</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/reports.html">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/audit-logs.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-label-md font-label-md">Audit Logs</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all" href="/admin/settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-border flex flex-col gap-sm">
+<div class="flex justify-between mt-sm">
+<a class="flex items-center gap-xs text-text-secondary hover:text-primary text-label-sm font-label-sm" href="#" data-logout>
+<span class="material-symbols-outlined" style="font-size: 16px;">logout</span> Logout
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop bg-background overflow-x-hidden min-h-[calc(100vh-64px)]">
+<div class="max-w-max-width-content mx-auto w-full">
+<!-- Breadcrumbs & Header -->
+<div class="mb-lg flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-label-sm font-label-sm text-text-secondary">
+<a class="hover:text-primary transition-colors" href="/admin/books.html">Book Management</a>
+<span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+<span id="breadcrumbCurrent" class="text-text-primary">Add New Book</span>
+</div>
+<div class="flex justify-between items-end">
+<h2 id="pageTitle" class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary">Add New Book</h2>
+<div class="flex gap-sm">
+<button onclick="redirect('/admin/books.html')" class="px-md py-sm border border-border text-text-secondary rounded-[10px] text-label-md font-label-md hover:bg-surface transition-colors" type="button">Cancel</button>
+<button class="px-md py-sm bg-primary-container text-on-primary rounded-[10px] text-label-md font-label-md hover:shadow-[0_4px_12px_rgba(37,99,235,0.2)] transition-shadow" form="addBookForm" type="submit">Save Book</button>
+</div>
+</div>
+</div>
+<!-- Form Layout Grid -->
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start" id="addBookForm">
+<!-- Left Column: Primary Details -->
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<!-- Quick Templates -->
+<div class="bg-surface-container-low border border-border rounded-xl p-md soft-shadow flex flex-col gap-sm">
+  <span class="text-label-md font-bold text-primary flex items-center gap-xs">
+    <span class="material-symbols-outlined text-[18px]">auto_fix_high</span> Popular Book Templates (Quick Fill)
+  </span>
+  <div class="flex flex-wrap gap-sm">
+    <button type="button" onclick="quickFill('design')" class="px-sm py-xs bg-background hover:bg-surface-container border border-border rounded-lg text-body-sm font-medium transition-colors text-text-primary">The Design of Everyday Things</button>
+    <button type="button" onclick="quickFill('clean')" class="px-sm py-xs bg-background hover:bg-surface-container border border-border rounded-lg text-body-sm font-medium transition-colors text-text-primary">Clean Code</button>
+    <button type="button" onclick="quickFill('algorithms')" class="px-sm py-xs bg-background hover:bg-surface-container border border-border rounded-lg text-body-sm font-medium transition-colors text-text-primary">Introduction to Algorithms</button>
+    <button type="button" onclick="quickFill('dune')" class="px-sm py-xs bg-background hover:bg-surface-container border border-border rounded-lg text-body-sm font-medium transition-colors text-text-primary">Dune</button>
+  </div>
+</div>
+<!-- Core Information Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">Core Information</h3>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="title">Book Title <span class="text-error">*</span></label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline" id="title" name="title" placeholder="e.g., The Design of Everyday Things" required type="text">
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary flex justify-between" for="isbn">
+<span>ISBN <span class="text-error">*</span></span>
+</label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary font-code placeholder:text-outline" id="isbn" name="isbn" placeholder="13-digit ISBN" required type="text">
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="publishYear">Publication Year</label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline" id="publishYear" max="2099" min="1000" name="publishYear" placeholder="YYYY" type="number">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+  <label class="text-label-md font-label-md text-text-primary" for="author">Author <span class="text-error">*</span></label>
+  <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline" id="author" list="authorsList" name="author" placeholder="Type or select author..." required type="text" autocomplete="off">
+  <datalist id="authorsList"></datalist>
+</div>
+<div class="flex flex-col gap-xs">
+  <label class="text-label-md font-label-md text-text-primary" for="publisher">Publisher <span class="text-error">*</span></label>
+  <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline" id="publisher" list="publishersList" name="publisher" placeholder="Type or select publisher..." required type="text" autocomplete="off">
+  <datalist id="publishersList"></datalist>
+</div>
+</div>
+</div>
+<!-- Synopsis Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">Description &amp; Synopsis</h3>
+<div class="flex flex-col gap-xs">
+<textarea class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary placeholder:text-outline resize-y" id="description" name="description" placeholder="Enter a brief summary or synopsis of the book..." rows="5"></textarea>
+</div>
+</div>
+</div>
+<!-- Right Column: Secondary Details & Upload -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<!-- Cover Upload Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md items-center text-center">
+<h3 class="text-headline-sm font-headline-sm text-text-primary w-full text-left border-b border-border pb-xs mb-sm">Book Cover</h3>
+<div class="w-full aspect-[2/3] max-w-[200px] border-2 border-dashed border-outline-variant rounded-xl bg-surface-container flex flex-col items-center justify-center p-md cursor-pointer hover:border-primary hover:bg-surface-container-high transition-colors group relative overflow-hidden" id="drop-zone">
+<span id="uploadIcon" class="material-symbols-outlined text-outline group-hover:text-primary transition-colors" style="font-size: 48px; font-variation-settings: 'FILL' 0;">add_photo_alternate</span>
+<p id="uploadText" class="text-label-sm font-label-sm text-text-secondary mt-sm group-hover:text-primary transition-colors">Drag &amp; drop cover image here<br>or click to browse</p>
+<p id="uploadLimit" class="text-[10px] text-outline mt-xs">JPG, PNG up to 2MB</p>
+<input accept="image/jpeg, image/png, image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="coverImage" name="coverImage" type="file">
+</div>
+</div>
+<!-- Classification & Location Card -->
+<div class="bg-surface-container-lowest border border-border rounded-xl p-md md:p-lg soft-shadow flex flex-col gap-md">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-xs">Classification &amp; Inventory</h3>
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary" for="category">Category / Genre <span class="text-error">*</span></label>
+<select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary appearance-none cursor-pointer" id="category" name="category" required>
+<option disabled selected value="">Select category...</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary" for="shelf">Shelf Location <span class="text-error">*</span></label>
+<select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary appearance-none cursor-pointer" id="shelf" name="shelf" required>
+<option disabled selected value="">Select shelf location...</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-md font-label-md text-text-primary" for="stockQuantity">Stock Quantity <span class="text-error">*</span></label>
+<input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary" id="stockQuantity" min="0" name="stockQuantity" required type="number" value="1">
+</div>
+<!-- Book Status (Visible on edit mode only) -->
+<div id="statusWrapper" class="hidden flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-text-primary" for="status">Status</label>
+<select class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md font-body-md input-glow text-text-primary appearance-none cursor-pointer" id="status" name="status">
+<option value="AVAILABLE">Available</option>
+<option value="UNAVAILABLE">Unavailable</option>
+<option value="ARCHIVED">Archived</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-[34px] pointer-events-none text-text-secondary">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</form>
+</div>
+</main>
+</div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const bookId = urlParams.get('id');
+  let coverBase64 = '';
+
+  // Dropzone drag & drop styling
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('coverImage');
+
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, preventDefaults, false);
+  });
+
+  function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+  }
+
+  ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => {
+          dropZone.classList.add('border-primary', 'bg-surface-container-high');
+      }, false);
+  });
+
+  ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => {
+          dropZone.classList.remove('border-primary', 'bg-surface-container-high');
+      }, false);
+  });
+
+  // Handle Cover File Upload to Base64
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (file.size > 2 * 1024 * 1024) {
+        alert('File size exceeds 2MB limit.');
+        fileInput.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        coverBase64 = event.target.result;
+        dropZone.innerHTML = `<img src="${coverBase64}" class="w-full h-full object-cover rounded-xl" alt="Cover Preview">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  async function loadFormData() {
+    try {
+      const headers = { 'Authorization': `Bearer ${auth.token}` };
+      
+      // Load authors, publishers, categories, shelves in parallel
+      const [authorsRes, publishersRes, categoriesRes, shelvesRes] = await Promise.all([
+        fetch('/api/v1/authors', { headers }),
+        fetch('/api/v1/publishers', { headers }),
+        fetch('/api/v1/categories', { headers }),
+        fetch('/api/v1/shelves', { headers })
+      ]);
+
+      const [authors, publishers, categories, shelves] = await Promise.all([
+        authorsRes.json(),
+        publishersRes.json(),
+        categoriesRes.json(),
+        shelvesRes.json()
+      ]);
+
+      // Populate datalists
+      const authorsList = document.getElementById('authorsList');
+      authorsList.innerHTML = '';
+      authors.data.forEach(a => {
+        authorsList.innerHTML += `<option data-id="${a.id}" value="${a.name}"></option>`;
+      });
+ 
+      const publishersList = document.getElementById('publishersList');
+      publishersList.innerHTML = '';
+      publishers.data.forEach(p => {
+        publishersList.innerHTML += `<option data-id="${p.id}" value="${p.name}"></option>`;
+      });
+ 
+      const categorySelect = document.getElementById('category');
+      categories.data.forEach(c => {
+        categorySelect.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+      });
+ 
+      const shelfSelect = document.getElementById('shelf');
+      shelves.data.forEach(s => {
+        shelfSelect.innerHTML += `<option value="${s.id}">${s.code} - ${s.name} (${s.location})</option>`;
+      });
+ 
+      // If in edit mode, fetch and populate book data
+      if (bookId) {
+        document.getElementById('breadcrumbCurrent').textContent = 'Edit Book';
+        document.getElementById('pageTitle').textContent = 'Edit Book';
+        document.getElementById('statusWrapper').classList.remove('hidden');
+ 
+        const bookRes = await fetch(`/api/v1/books/${bookId}`, { headers });
+        const bookData = await bookRes.json();
+        
+        if (bookData.success) {
+          const b = bookData.data;
+          document.getElementById('title').value = b.title;
+          document.getElementById('isbn').value = b.isbn;
+          document.getElementById('publishYear').value = b.publishYear;
+          
+          const matchedAuthor = authors.data.find(a => a.id === b.authorId);
+          if (matchedAuthor) {
+            document.getElementById('author').value = matchedAuthor.name;
+          }
+          const matchedPublisher = publishers.data.find(p => p.id === b.publisherId);
+          if (matchedPublisher) {
+            document.getElementById('publisher').value = matchedPublisher.name;
+          }
+
+          document.getElementById('category').value = b.categoryId;
+          document.getElementById('shelf').value = b.shelfId;
+          document.getElementById('stockQuantity').value = b.stockTotal;
+          document.getElementById('description').value = b.description;
+          document.getElementById('status').value = b.status;
+          
+          if (b.coverImage) {
+            coverBase64 = b.coverImage;
+            dropZone.innerHTML = `<img src="${coverBase64}" class="w-full h-full object-cover rounded-xl" alt="Cover Preview">`;
+          }
+        }
+      }
+ 
+    } catch (e) {
+      console.error(e);
+      alert('Error loading form options');
+    }
+  }
+ 
+  // Handle Form Submission
+  document.getElementById('addBookForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+ 
+    const title = document.getElementById('title').value;
+    const isbn = document.getElementById('isbn').value;
+    const publishYearVal = document.getElementById('publishYear').value;
+
+    // Resolve or create Author ID
+    const authorVal = document.getElementById('author').value.trim();
+    let authorId = null;
+    const authorOption = document.querySelector(`#authorsList option[value="${authorVal.replace(/"/g, '\\"')}"]`);
+    if (authorOption) {
+      authorId = parseInt(authorOption.getAttribute('data-id'));
+    } else if (authorVal) {
+      try {
+        const res = await fetch('/api/v1/authors', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${auth.token}`
+          },
+          body: JSON.stringify({ name: authorVal })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to create author');
+        authorId = data.data.id;
+      } catch (err) {
+        alert('Error creating author: ' + err.message);
+        return;
+      }
+    }
+
+    // Resolve or create Publisher ID
+    const publisherVal = document.getElementById('publisher').value.trim();
+    let publisherId = null;
+    const publisherOption = document.querySelector(`#publishersList option[value="${publisherVal.replace(/"/g, '\\"')}"]`);
+    if (publisherOption) {
+      publisherId = parseInt(publisherOption.getAttribute('data-id'));
+    } else if (publisherVal) {
+      try {
+        const res = await fetch('/api/v1/publishers', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${auth.token}`
+          },
+          body: JSON.stringify({ name: publisherVal })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to create publisher');
+        publisherId = data.data.id;
+      } catch (err) {
+        alert('Error creating publisher: ' + err.message);
+        return;
+      }
+    }
+
+    const categoryId = parseInt(document.getElementById('category').value);
+    const shelfId = parseInt(document.getElementById('shelf').value);
+    const stockTotal = parseInt(document.getElementById('stockQuantity').value);
+    const description = document.getElementById('description').value;
+ 
+    const payload = {
+      title,
+      isbn,
+      publishYear: publishYearVal ? parseInt(publishYearVal) : null,
+      authorId,
+      publisherId,
+      categoryId,
+      shelfId,
+      stockTotal,
+      description,
+      coverImage: coverBase64 || null
+    };
+
+    if (bookId) {
+      payload.status = document.getElementById('status').value;
+    }
+
+    try {
+      const url = bookId ? `/api/v1/books/${bookId}` : '/api/v1/books';
+      const method = bookId ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${auth.token}`
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Operation failed');
+
+      alert(bookId ? 'Book updated successfully' : 'Book added successfully');
+      redirect('/admin/books.html');
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  // Popular Book Templates data
+  const templates = {
+    design: {
+      title: "The Design of Everyday Things",
+      isbn: "9780465050659",
+      publishYear: 2013,
+      description: "Even the smartest among us can feel inept as we try to figure out which key opens the door, which control turns on the stove, or whether to push, pull, or slide a door. The fault, argues this ingenious-even liberating-book, lies not in ourselves, but in product design that ignores the needs of users and the principles of cognitive psychology.",
+      stock: 5,
+      categoryName: "Design",
+      authorName: "Don Norman",
+      publisherName: "Basic Books"
+    },
+    clean: {
+      title: "Clean Code",
+      isbn: "9780132350884",
+      publishYear: 2008,
+      description: "Even bad code can function. But if code isn't clean, it can bring a development organization to its knees. Every year, countless hours and significant resources are lost because of poorly written code. But it doesn't have to be that way. Noted software expert Robert C. Martin presents a revolutionary paradigm with Clean Code.",
+      stock: 5,
+      categoryName: "Programming",
+      authorName: "Robert C. Martin",
+      publisherName: "Prentice Hall"
+    },
+    algorithms: {
+      title: "Introduction to Algorithms",
+      isbn: "9780262033848",
+      publishYear: 2009,
+      description: "A comprehensive update of the leading algorithms text, with new material on matchings in bipartite graphs, online algorithms, machine learning, and other topics. Some books on algorithms are rigorous but incomplete; others cover masses of material but lack rigor. Introduction to Algorithms uniquely combines rigor and comprehensiveness.",
+      stock: 3,
+      categoryName: "Computer Science",
+      authorName: "Thomas H. Cormen",
+      publisherName: "MIT Press"
+    },
+    dune: {
+      title: "Dune",
+      isbn: "9780441172719",
+      publishYear: 1965,
+      description: "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the 'spice' melange, a drug capable of extending life and enhancing consciousness. Coveted across the known universe, melange is a prize worth killing for...",
+      stock: 4,
+      categoryName: "Literature",
+      authorName: "Frank Herbert",
+      publisherName: "Chilton Books"
+    }
+  };
+
+  async function quickFill(type) {
+    const t = templates[type];
+    if (!t) return;
+
+    document.getElementById('title').value = t.title;
+    document.getElementById('isbn').value = t.isbn;
+    document.getElementById('publishYear').value = t.publishYear;
+    document.getElementById('description').value = t.description;
+    document.getElementById('stockQuantity').value = t.stock;
+
+    // Helper to find or add and select
+    await selectOrAddDatalist('author', 'authorsList', t.authorName, '/api/v1/authors');
+    await selectOrAddDatalist('publisher', 'publishersList', t.publisherName, '/api/v1/publishers');
+    
+    // Select category (categories are seeded)
+    selectOptionByName('category', t.categoryName);
+    
+    // Select first shelf option if available
+    const shelfSelect = document.getElementById('shelf');
+    if (shelfSelect.options.length > 1) {
+      shelfSelect.selectedIndex = 1;
+    }
+  }
+
+  async function selectOrAddDatalist(inputId, listId, name, apiPath) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    let found = false;
+    
+    for (let i = 0; i < list.options.length; i++) {
+      if (list.options[i].value.toLowerCase() === name.toLowerCase()) {
+        input.value = list.options[i].value;
+        found = true;
+        break;
+      }
+    }
+    
+    if (!found) {
+      try {
+        const res = await fetch(apiPath, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${auth.token}`
+          },
+          body: JSON.stringify({ name })
+        });
+        const data = await res.json();
+        if (data.success) {
+          const newId = data.data.id;
+          const opt = document.createElement('option');
+          opt.setAttribute('data-id', newId);
+          opt.value = name;
+          list.appendChild(opt);
+          input.value = name;
+        }
+      } catch (e) {
+        console.error(`Failed to automatically add ${name}:`, e);
+      }
+    }
+  }
+
+  function selectOptionByName(selectId, name) {
+    const select = document.getElementById(selectId);
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].text.toLowerCase().includes(name.toLowerCase())) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+  }
+
+  loadFormData();
+</script>
+</body></html>

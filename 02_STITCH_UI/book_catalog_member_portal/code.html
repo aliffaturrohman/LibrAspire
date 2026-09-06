@@ -1,0 +1,319 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LibrAspire - Member Portal Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-secondary": "#475569",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface": "#F8FAFC",
+                        "on-secondary-container": "#003c70",
+                        "inverse-surface": "#213145",
+                        "on-surface-variant": "#434655",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary-fixed": "#001c39",
+                        "background": "#FFFFFF",
+                        "primary": "#004ac6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "warning": "#F59E0B",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "outline": "#737686",
+                        "border": "#E5E7EB",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-container": "#eeefff",
+                        "success": "#22C55E",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0b1c30",
+                        "error": "#EF4444",
+                        "surface-container": "#e5eeff",
+                        "text-primary": "#1E293B",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#64a8fe",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-tint": "#0053db",
+                        "on-secondary-fixed-variant": "#004883",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#525657",
+                        "secondary": "#0060ac",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#6b6e70"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "base-unit": "4px",
+                        "2xl": "48px",
+                        "max-width-content": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Poppins"],
+                        "headline-lg": ["Poppins"],
+                        "label-sm": ["Inter"],
+                        "code": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "code": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+        .hover-soft-shadow:hover { box-shadow: 0 12px 24px rgba(0,0,0,.12); transform: translateY(-2px); transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col md:flex-row">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background dark:bg-on-surface border-b border-border dark:border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="menu">menu</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">LibrAspire</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-text-secondary dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors p-sm rounded-full cursor-pointer" data-icon="search">search</span>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A small circular profile avatar of a person. Professional, clean, light background. Minimalist styling, high quality photography, soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbsp9EvfDmg6MKRTbSh3vpqTKr6iDZ97Ca441I4KIvbU-fW0RbmGGmZPj3k5TjyIGiyyj2HJ_VX2n4FowLFAjhlgB-dvCS_jgdkbrtzLjSu2pOjgrgCsxbgbdVKhC1y3NYOo9bDVhKmdNz4i9w_P4Jco2Xeoejg7BYTw0dzmNDAPbsHVhAGqm5bpYpbwdzXjKqN8FH2n-8g2o3OySRzPBr22Z2y4yPZNgszIWxzsRgqd2DIQWYLPAe">
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-screen w-[260px] flex-col p-md border-r border-border dark:border-outline-variant bg-surface dark:bg-inverse-surface z-40">
+<!-- Header -->
+<div class="mb-xl flex items-center gap-md p-sm">
+<img alt="Member profile picture" class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="A circular profile picture of a young adult, smiling softly. The photo has a corporate modern aesthetic with a pure white background and soft, flattering lighting. High resolution, professional headshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv6ivNlMGZVUUov4irw3IjeYUMjkLh6oc1lDArGof76aVBUE_nHj64mcGKi-agrdbgp_YFfR1h-vKFgHR-oJj1ozqwB9vxcvusZuY8xMw0pD_DBH4XchWF-JBkA9exD0K5C9wPMJ1qY6s8upBKgW-7I6HG3KMhc5gs4YLqo2A0sZt_ylryYajosBT7hBVoC7gROQrevAamjm1PNTqvHNK1pxYTg6pCNDew97tdoTjY2F8Q-D3vIlOs">
+<div>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">Member Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary dark:text-surface-variant mt-xs">Welcome back, Alex</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<ul class="flex-1 space-y-sm">
+<li>
+<a class="flex items-center gap-md p-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md p-sm rounded-lg text-primary dark:text-primary-fixed font-bold bg-surface-container-high dark:bg-surface-variant transition-all translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="library_books" data-weight="fill">library_books</span>
+<span class="text-label-md font-label-md">Catalog</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md p-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-label-md font-label-md">Borrow History</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md p-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</li>
+</ul>
+<!-- Footer Navigation -->
+<div class="mt-auto pt-md border-t border-border dark:border-outline-variant space-y-sm">
+<a class="flex items-center gap-md p-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md p-sm rounded-lg text-text-secondary dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-on-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] pt-16 md:pt-0 min-h-screen">
+<div class="max-w-[1280px] mx-auto p-margin-mobile md:p-margin-desktop">
+<!-- Header & Search -->
+<div class="mb-xl">
+<h1 class="text-headline-lg font-headline-lg text-text-primary mb-md">Catalog</h1>
+<div class="flex flex-col md:flex-row gap-md items-start md:items-center justify-between">
+<!-- Search Bar -->
+<div class="relative w-full md:max-w-md">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-secondary p-sm" data-icon="search">search</span>
+<input class="w-full pl-[48px] pr-md py-sm rounded-lg border border-border bg-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-md font-body-md transition-all" placeholder="Search books, authors, or ISBN..." type="text">
+</div>
+<!-- Quick Filters (Desktop) -->
+<div class="hidden md:flex items-center gap-sm">
+<button class="px-md py-sm rounded-lg border border-border bg-surface hover:bg-surface-container text-label-md font-label-md text-text-secondary transition-colors">Categories</button>
+<button class="px-md py-sm rounded-lg border border-border bg-surface hover:bg-surface-container text-label-md font-label-md text-text-secondary transition-colors">Authors</button>
+<button class="px-md py-sm rounded-lg border border-border bg-surface hover:bg-surface-container text-label-md font-label-md text-text-secondary transition-colors">Year</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Sidebar Filters (Mobile & Desktop) -->
+<aside class="w-full lg:w-[240px] flex-shrink-0 space-y-lg">
+<div class="bg-surface rounded-xl p-md border border-border">
+<h3 class="text-headline-sm font-headline-sm text-text-primary border-b border-border pb-sm mb-sm">Filter By</h3>
+<!-- Availability -->
+<div class="mb-md">
+<h4 class="text-label-md font-label-md text-text-primary mb-xs">Availability</h4>
+<div class="space-y-xs">
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="rounded border-border text-primary focus:ring-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-text-secondary">Available Now</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-border text-primary focus:ring-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-text-secondary">Include Borrowed</span>
+</label>
+</div>
+</div>
+<!-- Categories -->
+<div class="mb-md">
+<h4 class="text-label-md font-label-md text-text-primary mb-xs">Category</h4>
+<div class="space-y-xs">
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-border text-primary focus:ring-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-text-secondary">Science Fiction</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-border text-primary focus:ring-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-text-secondary">Technology</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-border text-primary focus:ring-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-text-secondary">Design</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="rounded border-border text-primary focus:ring-primary" type="checkbox">
+<span class="text-body-sm font-body-sm text-text-secondary">History</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Book Grid -->
+<div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Book Card 1 -->
+<div class="bg-background rounded-xl border border-border soft-shadow hover-soft-shadow flex flex-col overflow-hidden group">
+<div class="h-[240px] w-full bg-surface-container flex items-center justify-center p-md relative overflow-hidden">
+<div class="bg-cover bg-center w-[140px] h-[200px] shadow-md rounded" data-alt="A pristine, modern book cover featuring abstract geometric shapes in shades of deep blue and vibrant cyan on a pure white background. Minimalist typography, high quality render, clean corporate modern aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXLqvn0n2syNNLcWtjPnqMFE7GNovbytTGkgCt51u0bJeq0tHUs7pugioSTkhduzQp2k9VFSsnfPeF4UXOXB_EU4QObwv-J_TNe8QnhS6WvzPIMUxLV1gT21LVnyQ2VSLaY8CANn06FFs321inU21UmG1OmXdakWzKdyXfca0t0nvQX05x47Cao9I9ovhd_usykjhD-CKjlL3GsOmVjOipftSbp6oYSiwdZLiWYCcHMFuQXdl38soF')"></div>
+<div class="absolute top-sm right-sm bg-success/10 text-success px-sm py-xs rounded-full text-label-sm font-label-sm border border-success/20">Available</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<p class="text-label-sm font-label-sm text-text-secondary mb-xs uppercase tracking-wider">Technology</p>
+<h3 class="text-headline-sm font-headline-sm text-text-primary leading-tight mb-xs line-clamp-2">The Architecture of Tomorrow</h3>
+<p class="text-body-sm font-body-sm text-text-secondary mb-md">Sarah Jenkins</p>
+<div class="mt-auto flex gap-sm pt-sm border-t border-border/50">
+<button class="flex-1 bg-surface hover:bg-surface-container text-text-primary text-label-md font-label-md py-sm rounded-lg border border-border transition-colors">View Detail</button>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white text-label-md font-label-md py-sm rounded-lg transition-colors">Borrow</button>
+</div>
+</div>
+</div>
+<!-- Book Card 2 -->
+<div class="bg-background rounded-xl border border-border soft-shadow hover-soft-shadow flex flex-col overflow-hidden group">
+<div class="h-[240px] w-full bg-surface-container flex items-center justify-center p-md relative overflow-hidden">
+<div class="bg-cover bg-center w-[140px] h-[200px] shadow-md rounded" data-alt="A sleek, minimalist book cover with a soft gray background and a singular, striking bright blue architectural line drawing. Crisp typography, elegant spacing, highly professional and modern visual style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlrwqotADqBSA4CwEcXHDnGVXTcI9nXU2kO3inzgq9ynFRyK3RhEMdSYlVpwOL4dmaIRHJd8ZkvCoLpfcLEbeVTY2Fmvt4_ClXRR0SgWhs29aCKRHUfRPp8S29fm7y70n634m5VFerdgFNT4o-chiNF0RmfgMFOW8pitfkwDPg5_7i7X4ufBIBercEmEN8va9pziXy_iPn_BlkcI59MxIt_8ZkCMlmm49oKLFrlsq8tJnFrjJ_AUQ7')"></div>
+<div class="absolute top-sm right-sm bg-warning/10 text-warning px-sm py-xs rounded-full text-label-sm font-label-sm border border-warning/20">Borrowed</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<p class="text-label-sm font-label-sm text-text-secondary mb-xs uppercase tracking-wider">Design</p>
+<h3 class="text-headline-sm font-headline-sm text-text-primary leading-tight mb-xs line-clamp-2">Minimalist Systems</h3>
+<p class="text-body-sm font-body-sm text-text-secondary mb-md">David Chen</p>
+<div class="mt-auto flex gap-sm pt-sm border-t border-border/50">
+<button class="w-full bg-surface hover:bg-surface-container text-text-primary text-label-md font-label-md py-sm rounded-lg border border-border transition-colors">View Detail</button>
+<!-- Borrow button disabled state for borrowed books -->
+<button class="w-12 bg-surface flex items-center justify-center text-text-secondary text-label-md font-label-md py-sm rounded-lg border border-border opacity-50 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Book Card 3 -->
+<div class="bg-background rounded-xl border border-border soft-shadow hover-soft-shadow flex flex-col overflow-hidden group">
+<div class="h-[240px] w-full bg-surface-container flex items-center justify-center p-md relative overflow-hidden">
+<div class="bg-cover bg-center w-[140px] h-[200px] shadow-md rounded" data-alt="A modern science fiction book cover featuring a minimalist illustration of a glowing blue data stream on a pristine white background. High contrast, elegant, highly detailed, capturing a sense of technological advancement." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7Y0n6uqWwzTBerjzszGjsZMQvqiTU6xQOpBu9-2cNNUtaVJwqAQpTgOqQdOmJbyV1PlTeu0v0ZOFSRpt20zjJ9SjXEHodioXnW7cLNzmNRCaBTzbkSTFyq4f76Ik_FMeujK0u5xWcudDWGaFTlPh1AYabrIIGAcxvOZCaAKg3udJiFbUrGmQH7AeVsuE_PRp0dERAXQp2Jokp-G7Mit-9ySMqLCy8NzRaMboJtiNPcDglvHjo60T_')"></div>
+<div class="absolute top-sm right-sm bg-success/10 text-success px-sm py-xs rounded-full text-label-sm font-label-sm border border-success/20">Available</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<p class="text-label-sm font-label-sm text-text-secondary mb-xs uppercase tracking-wider">Science Fiction</p>
+<h3 class="text-headline-sm font-headline-sm text-text-primary leading-tight mb-xs line-clamp-2">Data Streams</h3>
+<p class="text-body-sm font-body-sm text-text-secondary mb-md">Elena Rostova</p>
+<div class="mt-auto flex gap-sm pt-sm border-t border-border/50">
+<button class="flex-1 bg-surface hover:bg-surface-container text-text-primary text-label-md font-label-md py-sm rounded-lg border border-border transition-colors">View Detail</button>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white text-label-md font-label-md py-sm rounded-lg transition-colors">Borrow</button>
+</div>
+</div>
+</div>
+<!-- Book Card 4 -->
+<div class="bg-background rounded-xl border border-border soft-shadow hover-soft-shadow flex flex-col overflow-hidden group">
+<div class="h-[240px] w-full bg-surface-container flex items-center justify-center p-md relative overflow-hidden">
+<div class="bg-cover bg-center w-[140px] h-[200px] shadow-md rounded" data-alt="A refined historical non-fiction book cover. The design features a subtle, embossed texture of an ancient map in light gray against a stark white background, accented with a modern sans-serif blue title. Minimalist, sophisticated." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMvRNn_Ub9m2EsTxON0vE0Q0ha-ESQ55nbnUW0pE7KxXjPjXRmJ5gcOnaHxnsGNKCmWtK4c1hYMeHB7DXjEQkTY5BvMfwOcHocH6puhuLYb1yOpNrmtZOGxq-2HNdfDzxBHkFgi0E1YIwH-fUTp1SJ8YRC17ldyCfQAvgFMovt36eHEJcuT8bT_Fy6ocIXutzsETNaX0ctaWvBQoaSMADSaLUYhFVWW8OeBm9mm3UDwOpdNZtbEPK7')"></div>
+<div class="absolute top-sm right-sm bg-success/10 text-success px-sm py-xs rounded-full text-label-sm font-label-sm border border-success/20">Available</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<p class="text-label-sm font-label-sm text-text-secondary mb-xs uppercase tracking-wider">History</p>
+<h3 class="text-headline-sm font-headline-sm text-text-primary leading-tight mb-xs line-clamp-2">The Silent Century</h3>
+<p class="text-body-sm font-body-sm text-text-secondary mb-md">Marcus Thorne</p>
+<div class="mt-auto flex gap-sm pt-sm border-t border-border/50">
+<button class="flex-1 bg-surface hover:bg-surface-container text-text-primary text-label-md font-label-md py-sm rounded-lg border border-border transition-colors">View Detail</button>
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white text-label-md font-label-md py-sm rounded-lg transition-colors">Borrow</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

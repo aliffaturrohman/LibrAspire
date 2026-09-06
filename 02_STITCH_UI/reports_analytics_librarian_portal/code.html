@@ -1,0 +1,417 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Reports &amp; Analytics - LibrAspire</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "text-secondary": "#475569",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary-fixed": "#00174b",
+                      "surface": "#F8FAFC",
+                      "on-secondary-container": "#003c70",
+                      "inverse-surface": "#213145",
+                      "on-surface-variant": "#434655",
+                      "on-background": "#0b1c30",
+                      "primary-container": "#2563eb",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-secondary-fixed": "#001c39",
+                      "background": "#FFFFFF",
+                      "primary": "#004ac6",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "warning": "#F59E0B",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "outline": "#737686",
+                      "border": "#E5E7EB",
+                      "surface-container-high": "#dce9ff",
+                      "on-primary-container": "#eeefff",
+                      "success": "#22C55E",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#eff1f3",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "error": "#EF4444",
+                      "surface-container": "#e5eeff",
+                      "text-primary": "#1E293B",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-dim": "#cbdbf5",
+                      "outline-variant": "#c3c6d7",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#d3e4fe",
+                      "secondary-container": "#64a8fe",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "surface-tint": "#0053db",
+                      "on-secondary-fixed-variant": "#004883",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#525657",
+                      "secondary": "#0060ac",
+                      "on-tertiary-fixed": "#191c1e",
+                      "tertiary-container": "#6b6e70"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "margin-desktop": "32px",
+                      "base-unit": "4px",
+                      "2xl": "48px",
+                      "max-width-content": "1280px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "headline-md": ["Poppins"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Minimal custom styles for generic chart representations */
+        .chart-grid {
+            background-image: 
+                linear-gradient(to right, var(--tw-colors-border) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--tw-colors-border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+        }
+        .soft-shadow {
+            box-shadow: 0 8px 20px rgba(0,0,0,.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary font-body-md antialiased overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center">
+<span class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface border border-border rounded-lg text-body-sm font-body-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 w-[300px] transition-all" placeholder="Search..." type="text">
+</div>
+<button class="p-2 text-text-secondary hover:bg-surface-container rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-sm ml-sm cursor-pointer hover:bg-surface-container p-1 rounded-lg transition-colors">
+<img class="w-8 h-8 rounded-full object-cover border border-border" data-alt="A professional headshot of a librarian in a bright, modern library setting. The lighting is soft and natural, casting gentle highlights on their face. The background features slightly blurred, organized bookshelves, emphasizing a clean, corporate yet welcoming atmosphere. The overall color palette leans towards cool whites and subtle blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoATgKnHStvks0F1P397XLkBbswy5AT0K7KrN5_mZnzqiPR4Epwad0Abi-tLgfj59CZxw8px__JP69BliwVGdF0hF1Vp9x47hH0f2UMkumc1q_2FykWtYynKO7bKKVl6u5RdsFfGeQGLvlTHB54NKPok6QgkRaaodKkeZreyRZO1Z1VddawSYEeO7XSMa2RBOqPqZYnLNFjZkw-HDtlB5b6sTJrJM0i_VJ3tRzNjzlCy1ic6jM9paS">
+<span class="text-label-md font-label-md text-text-primary hidden md:block">Profile</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Librarian) -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex flex-col p-md border-r border-border bg-surface z-40 hidden md:flex overflow-y-auto">
+<div class="flex items-center gap-md mb-xl px-sm pt-sm">
+<img class="w-12 h-12 rounded-full object-cover border-2 border-background shadow-sm" data-alt="A close-up view of a professional ID badge clipped to a crisp white shirt. The badge displays a generic, blurred photo and the text 'System Administrator'. The lighting is bright and even, typical of a modern office environment. The color tones are neutral with a hint of corporate blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_iFTpnpK_g00LeRMUorkwif3Fla-C0GSXtAl1xpdM0zz57YxDmsjwt6ejLDVeaJgM6bV4D1M-w7IZCjj78fTIdifmPo7-NqONC71rgJBxwFmt6GPYXokIPVmbv6DfWnTfEpdvbiRCCyTR0KYNrymQWI35AYvM6Ndholj1BywxRUCvj9Q5gzpZJDozXkJrJZ3f7LPdadFYIHguv882MwNeXINgEAhxnr6I26ZX4AkACMsDbBGY4fLm">
+<div>
+<h2 class="text-label-md font-label-md text-text-primary font-bold">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<button class="w-full mb-lg py-3 px-4 bg-primary-container text-on-primary-container text-label-md font-label-md rounded-lg flex items-center justify-center gap-sm shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            Add New Book
+        </button>
+<ul class="flex-1 flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span> Book Management
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span> Member Management
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">handshake</span> Borrowings
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">keyboard_return</span> Returns
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-primary font-bold bg-surface-container-high transition-transform translate-x-1 text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span> Reports
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span> Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-md border-t border-border flex flex-col gap-xs">
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span> Help Center
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-lg text-error hover:bg-error-container/50 transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span> Logout
+            </a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="mt-16 md:ml-[260px] h-[calc(100vh-64px)] overflow-y-auto bg-background p-lg lg:p-xl">
+<!-- Header Actions -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
+<div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-text-primary tracking-tight">Reports &amp; Analytics</h1>
+<p class="text-body-md font-body-md text-text-secondary mt-xs">Comprehensive overview of library metrics and performance data.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-md py-sm rounded-lg border border-border text-text-primary font-label-md hover:bg-surface transition-colors flex items-center gap-sm bg-background shadow-sm">
+<span class="material-symbols-outlined text-[18px]">table_view</span> Excel
+                </button>
+<button class="px-md py-sm rounded-lg bg-primary-container text-on-primary-container font-label-md hover:opacity-90 transition-opacity flex items-center gap-sm soft-shadow">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> PDF
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Key Metrics Row -->
+<div class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Metric 1 -->
+<div class="bg-surface rounded-xl p-md border border-border/50 soft-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="text-label-md font-label-md text-text-secondary">Total Borrowed</span>
+<div class="p-1.5 bg-surface-container-high rounded-md text-primary">
+<span class="material-symbols-outlined text-[20px]">book</span>
+</div>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-text-primary">12,450</div>
+<div class="flex items-center gap-xs mt-1 text-success text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +8.2% from last month
+                        </div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface rounded-xl p-md border border-border/50 soft-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="text-label-md font-label-md text-text-secondary">New Members</span>
+<div class="p-1.5 bg-secondary-fixed text-on-secondary-fixed rounded-md">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-text-primary">342</div>
+<div class="flex items-center gap-xs mt-1 text-success text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +12% from last month
+                        </div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface rounded-xl p-md border border-border/50 soft-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="text-label-md font-label-md text-text-secondary">Overdue Items</span>
+<div class="p-1.5 bg-error-container text-on-error-container rounded-md">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-text-primary">87</div>
+<div class="flex items-center gap-xs mt-1 text-error text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> -2.4% from last month
+                        </div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface rounded-xl p-md border border-border/50 soft-shadow flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<span class="text-label-md font-label-md text-text-secondary">Active Reservations</span>
+<div class="p-1.5 bg-surface-variant text-on-surface-variant rounded-md">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</div>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-text-primary">415</div>
+<div class="flex items-center gap-xs mt-1 text-text-secondary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">remove</span> Steady volume
+                        </div>
+</div>
+</div>
+</div>
+<!-- Main Charts Row -->
+<!-- Monthly Borrowing Trends -->
+<div class="lg:col-span-8 bg-surface rounded-xl p-lg border border-border/50 soft-shadow min-h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="text-headline-sm font-headline-sm text-text-primary">Monthly Borrowing Trends</h3>
+<select class="bg-background border border-border text-label-sm font-label-sm rounded-lg px-3 py-1.5 outline-none focus:border-primary">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<!-- Stylized CSS Chart Representation -->
+<div class="flex-1 relative w-full mt-4 flex items-end justify-between px-md pb-md border-b border-l border-border chart-grid pt-xl">
+<!-- Y Axis Labels -->
+<div class="absolute -left-8 top-0 h-full flex flex-col justify-between text-label-sm text-text-secondary text-right pr-2">
+<span>4k</span>
+<span>3k</span>
+<span>2k</span>
+<span>1k</span>
+<span>0</span>
+</div>
+<!-- Bars (representing trends) -->
+<div class="w-12 bg-primary/20 hover:bg-primary/40 transition-colors rounded-t-sm h-[40%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-tertiary text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">1,600</div>
+</div>
+<div class="w-12 bg-primary/30 hover:bg-primary/50 transition-colors rounded-t-sm h-[55%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-tertiary text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">2,200</div>
+</div>
+<div class="w-12 bg-primary/50 hover:bg-primary/70 transition-colors rounded-t-sm h-[70%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-tertiary text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">2,800</div>
+</div>
+<div class="w-12 bg-primary/70 hover:bg-primary/90 transition-colors rounded-t-sm h-[85%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-tertiary text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">3,400</div>
+</div>
+<div class="w-12 bg-primary/90 hover:bg-primary transition-colors rounded-t-sm h-[65%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-tertiary text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">2,600</div>
+</div>
+<div class="w-12 bg-primary hover:bg-primary-container transition-colors rounded-t-sm h-[95%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-tertiary text-label-sm px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">3,800</div>
+</div>
+<!-- Overlay Line (Simulated via SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M 5 60 Q 20 45, 23 45 T 41 30 T 59 15 T 77 35 T 95 5" fill="none" stroke="var(--tw-colors-warning)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="5" cy="60" fill="var(--tw-colors-warning)" r="1.5"></circle>
+<circle cx="23" cy="45" fill="var(--tw-colors-warning)" r="1.5"></circle>
+<circle cx="41" cy="30" fill="var(--tw-colors-warning)" r="1.5"></circle>
+<circle cx="59" cy="15" fill="var(--tw-colors-warning)" r="1.5"></circle>
+<circle cx="77" cy="35" fill="var(--tw-colors-warning)" r="1.5"></circle>
+<circle cx="95" cy="5" fill="var(--tw-colors-warning)" r="1.5"></circle>
+</svg>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between w-full px-md mt-2 text-label-sm font-label-sm text-text-secondary ml-4">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+</div>
+<div class="mt-4 flex justify-center gap-md text-label-sm font-label-sm">
+<div class="flex items-center gap-xs"><div class="w-3 h-3 rounded-full bg-primary"></div> Total Borrows</div>
+<div class="flex items-center gap-xs"><div class="w-3 h-3 rounded-full bg-warning"></div> Unique Members</div>
+</div>
+</div>
+<!-- Most Popular Books -->
+<div class="lg:col-span-4 bg-surface rounded-xl p-lg border border-border/50 soft-shadow min-h-[400px] flex flex-col">
+<h3 class="text-headline-sm font-headline-sm text-text-primary mb-xl">Most Popular Books</h3>
+<div class="flex flex-col gap-lg flex-1 overflow-y-auto pr-2">
+<!-- Item 1 -->
+<div>
+<div class="flex justify-between text-body-sm font-label-md text-text-primary mb-1">
+<span class="truncate pr-2">The Design of Everyday Things</span>
+<span class="font-bold">428</span>
+</div>
+<div class="w-full bg-background rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div>
+<div class="flex justify-between text-body-sm font-label-md text-text-primary mb-1">
+<span class="truncate pr-2">Thinking, Fast and Slow</span>
+<span class="font-bold">385</span>
+</div>
+<div class="w-full bg-background rounded-full h-2">
+<div class="bg-primary/80 h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div>
+<div class="flex justify-between text-body-sm font-label-md text-text-primary mb-1">
+<span class="truncate pr-2">Atomic Habits</span>
+<span class="font-bold">312</span>
+</div>
+<div class="w-full bg-background rounded-full h-2">
+<div class="bg-primary/60 h-2 rounded-full" style="width: 70%"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div>
+<div class="flex justify-between text-body-sm font-label-md text-text-primary mb-1">
+<span class="truncate pr-2">Clean Code</span>
+<span class="font-bold">256</span>
+</div>
+<div class="w-full bg-background rounded-full h-2">
+<div class="bg-primary/50 h-2 rounded-full" style="width: 55%"></div>
+</div>
+</div>
+<!-- Item 5 -->
+<div>
+<div class="flex justify-between text-body-sm font-label-md text-text-primary mb-1">
+<span class="truncate pr-2">Sapiens</span>
+<span class="font-bold">198</span>
+</div>
+<div class="w-full bg-background rounded-full h-2">
+<div class="bg-primary/40 h-2 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-md py-2 border border-border rounded-lg text-label-md font-label-md text-text-secondary hover:bg-background transition-colors">
+                    View Full Catalog Report
+                </button>
+</div>
+</div>
+</main>
+</body></html>

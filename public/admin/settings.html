@@ -1,0 +1,290 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LibrAspire - System Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "surface": "#F8FAFC",
+                      "on-secondary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error-container": "#ffdad6",
+                      "success": "#22C55E",
+                      "tertiary-container": "#6b6e70",
+                      "surface-dim": "#cbdbf5",
+                      "border": "#E5E7EB",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "warning": "#F59E0B",
+                      "error": "#EF4444",
+                      "tertiary": "#525657",
+                      "secondary-container": "#64a8fe",
+                      "background": "#FFFFFF",
+                      "outline": "#737686",
+                      "surface-container-high": "#dce9ff",
+                      "on-secondary-fixed-variant": "#004883",
+                      "primary": "#004ac6",
+                      "surface-tint": "#0053db",
+                      "text-primary": "#1E293B",
+                      "on-surface-variant": "#434655",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-primary-fixed": "#00174b",
+                      "primary-container": "#2563eb",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "on-primary-container": "#eeefff",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface": "#0b1c30",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "text-secondary": "#475569",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary-container": "#003c70",
+                      "secondary": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#a4c9ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "base-unit": "4px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "max-width-content": "1280px",
+                      "margin-desktop": "32px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Poppins"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Poppins"],
+                      "headline-lg": ["Poppins"],
+                      "headline-lg-mobile": ["Poppins"],
+                      "label-sm": ["Inter"],
+                      "code": ["JetBrains Mono"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Poppins"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .soft-shadow { box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    </style>
+<script src="/js/auth.js"></script>
+<script>
+  const auth = guardRoute('LIBRARIAN');
+</script>
+</head>
+<body class="bg-background text-text-primary antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-background border-b border-border">
+<div class="flex items-center gap-md">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">LibrAspire</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm p-xs rounded-full pr-sm">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6TCmO8d3gBWw0nZi7z1Zrka25DBBGWOS86PEN6GEd1zAFIG1Lbl0v3nP2WLTXHr4spizKYNcEOAcZe39mVghZDp3FHmra2EHtXKwaMdzn4kh2tE32TybK5SuyAdB2ECiHYdLWjV_OdXuLl4MYtvzyegHd1z0TumGM8lOOE-bypDmXsFKTuKlytFbVC_Agx2N_nDpP859b2G5IrZImiX5GSZp5DYkeBdw7xTDGRy2qdy04_wGZN2Ke">
+<span class="text-label-md font-label-md hidden md:block text-text-secondary" data-user-name>Librarian</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-[260px] flex-col p-md border-r border-border bg-surface">
+<div class="flex items-center gap-md mb-lg p-sm">
+<img alt="Librarian profile picture" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUZky5xDgnwZ1Ctl3VL-uuBpmojBYBH4y1r9PPPlPjsfy-Unb9o66i-9AdZSdT4gFX-CfHGWQGPSW3Bi8oi4fTNPpdH5I6Rt2TgVqjqfJ9LlHk7iONcWTQAJITIKovUCbl3Yc_pa5urCGeP93ojVj4nUutOenTAbhBRPYPd0vDElTA2W4mEyg1_P1eQ-1H4IsMSJORXQLJ3TdgDSHfSVDjHRdasr3b6y5BhcVu0NglxLQA-3VBvP9n">
+<div>
+<h2 class="text-label-md font-label-md font-bold text-text-primary">Librarian Portal</h2>
+<p class="text-label-sm font-label-sm text-text-secondary">System Administrator</p>
+</div>
+</div>
+<button onclick="redirect('/admin/add-book.html')" class="w-full bg-primary-container text-on-primary py-sm rounded-[10px] text-label-md font-label-md mb-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span> Add New Book
+</button>
+<div class="flex-1 overflow-y-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/dashboard.html">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/books.html">
+<span class="material-symbols-outlined">menu_book</span> Book Management
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/categories-shelves.html">
+<span class="material-symbols-outlined">shelves</span> Categories &amp; Shelves
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/authors-publishers.html">
+<span class="material-symbols-outlined">face</span> Authors &amp; Publishers
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/members.html">
+<span class="material-symbols-outlined">group</span> Member Management
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/transactions.html">
+<span class="material-symbols-outlined">handshake</span> Transactions
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/reports.html">
+<span class="material-symbols-outlined">assessment</span> Reports
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="/admin/audit-logs.html">
+<span class="material-symbols-outlined">receipt_long</span> Audit Logs
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-surface-container-high text-label-md font-label-md translate-x-1" href="/admin/settings.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span> Settings
+</a>
+</div>
+<div class="pt-md border-t border-border mt-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-all text-label-md font-label-md" href="#" data-logout>
+<span class="material-symbols-outlined">logout</span> Logout
+</a>
+</div>
+</nav>
+
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] p-margin-mobile md:p-margin-desktop overflow-x-hidden bg-background">
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md border-b border-border pb-md">
+    <div>
+      <h1 class="text-headline-lg font-headline-lg text-text-primary">System Settings</h1>
+      <p class="text-body-sm font-body-sm text-text-secondary mt-xs">Configure loan limits, daily overdue fine coefficients, and brand metadata parameters.</p>
+    </div>
+  </div>
+
+  <!-- Settings Form -->
+  <div class="max-w-xl bg-surface p-lg rounded-xl border border-border soft-shadow">
+    <form id="settingsForm" class="flex flex-col gap-md">
+      
+      <!-- Library Name -->
+      <div class="flex flex-col gap-xs">
+        <label class="text-label-md font-label-md text-text-primary" for="libraryName">Library Brand Name</label>
+        <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md" id="libraryName" required type="text">
+      </div>
+
+      <!-- Max Borrow Books -->
+      <div class="flex flex-col gap-xs">
+        <label class="text-label-md font-label-md text-text-primary" for="maxBorrow">Max Borrow Limit (Copies)</label>
+        <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md" id="maxBorrow" min="1" required type="number">
+        <p class="text-[11px] text-text-secondary">Maximum number of books an active member can borrow simultaneously.</p>
+      </div>
+
+      <!-- Borrow Duration -->
+      <div class="flex flex-col gap-xs">
+        <label class="text-label-md font-label-md text-text-primary" for="borrowDuration">Default Loan Period (Days)</label>
+        <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md" id="borrowDuration" min="1" required type="number">
+        <p class="text-[11px] text-text-secondary">Duration in days before a loan is flagged overdue.</p>
+      </div>
+
+      <!-- Fine Per Day -->
+      <div class="flex flex-col gap-xs">
+        <label class="text-label-md font-label-md text-text-primary" for="finePerDay">Overdue Fine Rate (IDR/Day)</label>
+        <input class="w-full bg-background border border-border rounded-lg px-md py-sm text-body-md" id="finePerDay" min="0" required type="number">
+        <p class="text-[11px] text-text-secondary">Fines coefficient charged per day for late book returns.</p>
+      </div>
+
+      <!-- Submit -->
+      <div class="flex justify-end pt-sm border-t border-border mt-md">
+        <button type="submit" class="px-lg py-sm bg-primary-container text-on-primary rounded-[10px] text-label-md hover:bg-primary font-semibold flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]">save</span> Save Configuration
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+</div>
+
+<script>
+  async function loadSettings() {
+    try {
+      const res = await fetch('/api/v1/settings', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('libraryName').value = data.data.library_name || '';
+        document.getElementById('maxBorrow').value = data.data.max_borrow || 5;
+        document.getElementById('borrowDuration').value = data.data.borrow_duration || 7;
+        document.getElementById('finePerDay').value = data.data.fine_per_day || 5000;
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const library_name = document.getElementById('libraryName').value;
+    const max_borrow = parseInt(document.getElementById('maxBorrow').value);
+    const borrow_duration = parseInt(document.getElementById('borrowDuration').value);
+    const fine_per_day = parseFloat(document.getElementById('finePerDay').value);
+
+    try {
+      const res = await fetch('/api/v1/settings', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${auth.token}`
+        },
+        body: JSON.stringify({
+          library_name,
+          max_borrow,
+          borrow_duration,
+          fine_per_day
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to save settings');
+      alert('Settings updated successfully!');
+      loadSettings();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  loadSettings();
+</script>
+</body></html>
